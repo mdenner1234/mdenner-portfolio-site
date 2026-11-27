@@ -132,7 +132,7 @@ const profilePage = {
         <ul class="ways__grid">
           <li class="way">
             <span class="way__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10" /><path d="M10 20c5.5-2.5.8-6.4 3-10" /><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10" /><path d="M10 20c5.5-2.5.8-6.4 3-10" /><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></svg>
             </span>
             <h3 class="way__title">Coaching &amp; Enablement</h3>
             <p class="way__desc t-body">
@@ -143,7 +143,7 @@ const profilePage = {
           </li>
           <li class="way">
             <span class="way__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19" /></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19" /></svg>
             </span>
             <h3 class="way__title">Nonprofit &amp; Community Programs</h3>
             <p class="way__desc t-body">
@@ -153,7 +153,7 @@ const profilePage = {
           </li>
           <li class="way">
             <span class="way__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg>
             </span>
             <h3 class="way__title">Product Engineering</h3>
             <p class="way__desc t-body">
@@ -164,7 +164,7 @@ const profilePage = {
           </li>
           <li class="way">
             <span class="way__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>
             </span>
             <h3 class="way__title">Systems Design</h3>
             <p class="way__desc t-body">
@@ -255,7 +255,7 @@ const profilePage = {
   .hero__grid {
     display: grid;
     gap: 48px;
-    align-items: center;
+    align-items: start;
     padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 6.5rem);
   }
   .hero__copy {
@@ -272,25 +272,19 @@ const profilePage = {
     font-size: 1rem;
   }
   .hero__logos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-items: center;
-    gap: 1.5rem 1.75rem;
+    gap: 1.1rem 1.9rem;
     margin-top: 1.5rem;
   }
   .hero__logos li {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 1.7rem;
   }
   .hero__logos img {
-    max-height: 100%;
-    max-width: 100%;
+    height: 1.1rem;
     width: auto;
-    object-fit: contain;
   }
   .hero__actions {
     display: flex;
@@ -400,21 +394,23 @@ const profilePage = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 3rem;
-    height: 3rem;
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent);
   }
   .way__icon svg {
-    width: 1.4rem;
-    height: 1.4rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: none;
   }
   .way__title {
-    margin-top: 1.25rem;
+    margin-top: 1.1rem;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     letter-spacing: -0.01em;
     color: var(--text-on-light);
   }
