@@ -76,7 +76,7 @@ const profilePage = {
               {
                 logos.map((l) => (
                   <li>
-                    <img src={l.src} alt={l.alt} loading="lazy" />
+                    <img src={l.src} alt={l.alt} width="96" height="24" loading="lazy" />
                   </li>
                 ))
               }
@@ -91,14 +91,17 @@ const profilePage = {
 
         <div class="hero__media">
           <span class="hero__panel" aria-hidden="true"></span>
-          <img
-            class="hero__img"
-            src="/images/home/hero-illustration.jpg"
-            alt="Illustrated portrait of Morgan Denner"
-            width="480"
-            height="640"
-            fetchpriority="high"
-          />
+          <picture>
+            <source srcset="/images/home/hero-illustration.webp" type="image/webp" />
+            <img
+              class="hero__img"
+              src="/images/home/hero-illustration.jpg"
+              alt="Illustrated portrait of Morgan Denner"
+              width="480"
+              height="640"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
       </div>
     </section>
@@ -179,14 +182,17 @@ const profilePage = {
       <div class="container about__grid">
         <div class="about__media">
           <span class="about__panel" aria-hidden="true"></span>
-          <img
-            class="about__img"
-            src="/images/home/about.jpg"
-            alt="Morgan facilitating a team working session"
-            width="520"
-            height="620"
-            loading="lazy"
-          />
+          <picture>
+            <source srcset="/images/home/about.webp" type="image/webp" />
+            <img
+              class="about__img"
+              src="/images/home/about.jpg"
+              alt="Morgan facilitating a team working session"
+              width="520"
+              height="620"
+              loading="lazy"
+            />
+          </picture>
         </div>
         <div class="about__copy">
           <h2 class="t-h2">People are at the heart of the work</h2>
@@ -325,10 +331,14 @@ const profilePage = {
   /* ---------- Impact ---------- */
   .impact {
     color: var(--text-on-dark);
+    background-color: var(--ink);
     background-image:
       linear-gradient(180deg, rgba(14, 36, 26, 0.25) 0%, rgba(14, 36, 26, 0.9) 100%),
       linear-gradient(rgba(15, 42, 30, 0.86), rgba(15, 42, 30, 0.86)),
-      url('/images/home/impact-texture.jpg');
+      image-set(
+        url('/images/home/impact-texture.webp') type('image/webp'),
+        url('/images/home/impact-texture.jpg') type('image/jpeg')
+      );
     background-size: cover;
     background-position: center;
     padding-block: clamp(3.5rem, 8vw, 5.5rem);

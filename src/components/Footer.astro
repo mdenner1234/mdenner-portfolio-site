@@ -18,6 +18,11 @@ const workExamples = [
   { href: '/work/common-language-of-teamwork', label: 'Shared Language of Teamwork' },
   { href: '/work/healthcare-billing', label: 'Streamlined Medical Billing' },
 ];
+const columns = [
+  { heading: 'Information', links: information },
+  { heading: 'Work With Me', links: workWithMe },
+  { heading: 'Work Examples', links: workExamples },
+];
 const year = new Date().getFullYear();
 ---
 
@@ -47,71 +52,22 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="footer__cols">
-        <nav class="footer__col" aria-label="Information">
-          <h2 class="footer__heading">Information</h2>
-          <ul class="footer__list">
-            {
-              information.map((l) => (
-                <li>
-                  <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>
-                    {l.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-
-        <nav class="footer__col" aria-label="Work With Me">
-          <h2 class="footer__heading">Work With Me</h2>
-          <ul class="footer__list">
-            {
-              workWithMe.map((l) => (
-                <li>
-                  <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>
-                    {l.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-
-        <div class="footer__col footer__col--menu">
-          <button
-            type="button"
-            class="footer__heading footer__toggle"
-            aria-expanded="false"
-            aria-controls="footer-work-examples"
-          >
-            Work Examples
-            <svg class="footer__chev" viewBox="0 0 15 15" width="14" height="14" aria-hidden="true">
-              <path
-                d="M3.6 5.3 7.5 9.1l3.9-3.8"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </svg>
-          </button>
-          <ul id="footer-work-examples" class="footer__submenu" hidden>
-            {
-              workExamples.map((l) => (
-                <li>
-                  <a
-                    class="footer__sublink"
-                    href={l.href}
-                    aria-current={isActive(l.href) ? 'page' : undefined}
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+        {
+          columns.map((col) => (
+            <nav class="footer__col" aria-label={col.heading}>
+              <h2 class="footer__heading">{col.heading}</h2>
+              <ul class="footer__list">
+                {col.links.map((l) => (
+                  <li>
+                    <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
       </div>
     </div>
 
@@ -171,10 +127,11 @@ const year = new Date().getFullYear();
     grid-template-columns: 1fr;
     gap: 32px;
   }
+  /* Headings: 1.5x the link size (1.5rem vs 1rem), in the display face. */
   .footer__heading {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 1.5rem;
     letter-spacing: 0.2px;
     color: var(--text-on-dark);
     margin-bottom: 16px;
@@ -187,9 +144,12 @@ const year = new Date().getFullYear();
     flex-direction: column;
     gap: 12px;
   }
+  /* Links: Poppins (body) regular, 1rem. */
   .footer__list a {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1rem;
     color: var(--paper);
-    font-size: 0.95rem;
     text-decoration: none;
     width: fit-content;
     transition: color 150ms ease;
@@ -197,55 +157,6 @@ const year = new Date().getFullYear();
   .footer__list a:hover,
   .footer__list a[aria-current='page'] {
     color: var(--accent-soft);
-  }
-
-  /* Work Examples dropdown — same toggle/chevron pattern as the nav, themed
-     for the dark footer. */
-  .footer__toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-  }
-  .footer__chev {
-    transition: transform 150ms ease;
-  }
-  .footer__toggle[aria-expanded='true'] .footer__chev {
-    transform: rotate(180deg);
-  }
-  .footer__submenu {
-    list-style: none;
-    margin: 0;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    background: var(--ink-2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
-  }
-  .footer__submenu[hidden] {
-    display: none;
-  }
-  .footer__sublink {
-    display: block;
-    padding: 10px 14px;
-    border-radius: 8px;
-    color: var(--paper);
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition:
-      background-color 120ms ease,
-      color 120ms ease;
-  }
-  .footer__sublink:hover,
-  .footer__sublink[aria-current='page'] {
-    background: var(--accent-soft);
-    color: var(--ink);
   }
 
   .footer__bottom {
@@ -278,27 +189,3 @@ const year = new Date().getFullYear();
     }
   }
 </style>
-
-<script>
-  // Work Examples disclosure dropdown (same chevron/aria pattern as the nav).
-  const toggle = document.querySelector('.footer__toggle') as HTMLButtonElement | null;
-  const submenu = document.getElementById('footer-work-examples');
-  if (toggle && submenu) {
-    toggle.addEventListener('click', () => {
-      const open = submenu.hasAttribute('hidden');
-      if (open) {
-        submenu.removeAttribute('hidden');
-      } else {
-        submenu.setAttribute('hidden', '');
-      }
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !submenu.hasAttribute('hidden')) {
-        submenu.setAttribute('hidden', '');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-      }
-    });
-  }
-</script>
