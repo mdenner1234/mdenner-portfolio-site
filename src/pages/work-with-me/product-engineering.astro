@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import PlanningCTA from '../../components/PlanningCTA.astro';
 import StatsBand from '../../components/StatsBand.astro';
 import WwmSchema from '../../components/WwmSchema.astro';
+import Icon from '../../components/Icon.astro';
 
 const whoCards = [
   { title: 'Communities', body: 'Grassroots communities are the heart of teamwork and collaboration.' },
@@ -122,35 +123,35 @@ const description =
         <ul class="should__grid">
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5Z" /><path d="m3.3 7 8.7 5 8.7-5M12 22V12" /></svg>
+              <Icon name="package" />
             </span>
             <h3 class="should__card-title">Making products that last</h3>
             <p class="should__card-body">Building something that survives all of the users you want to sell to is a feat in and of itself.</p>
           </li>
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8" /></svg>
+              <Icon name="link" />
             </span>
             <h3 class="should__card-title">Closing the code gap</h3>
             <p class="should__card-body">There should be one source of truth from pixel to production.</p>
           </li>
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5 3 21l4.5-1.5M14 6l4 4M6.5 12.5 11.5 7.5a7 7 0 0 1 6-2 7 7 0 0 1-2 6l-5 5-2-2-1 1-2-2 1-1Z" /></svg>
+              <Icon name="rocket" />
             </span>
             <h3 class="should__card-title">Shipping and learning often</h3>
             <p class="should__card-body">Getting things into users' hands and learning how to pivot.</p>
           </li>
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a8 8 0 1 0-8-8M12 14l4-4" /><path d="M4 14a8 8 0 0 0 16 0" /></svg>
+              <Icon name="zap" />
             </span>
             <h3 class="should__card-title">Delivering quality at speed</h3>
             <p class="should__card-body">Balancing the quality at speed helps your business thrive.</p>
           </li>
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg>
+              <Icon name="shield" />
             </span>
             <h3 class="should__card-title">Securing your business assets</h3>
             <p class="should__card-body">Security is more important than ever, and ensures survival.</p>

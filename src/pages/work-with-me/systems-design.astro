@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import PlanningCTA from '../../components/PlanningCTA.astro';
 import StatsBand from '../../components/StatsBand.astro';
 import WwmSchema from '../../components/WwmSchema.astro';
+import Icon from '../../components/Icon.astro';
 
 const whoCards = [
   { title: 'Communities', body: 'Grassroots communities are the heart of teamwork and collaboration.' },
@@ -177,35 +178,35 @@ const description =
         <ul class="should__grid">
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg>
+              <Icon name="layers" />
             </span>
             <h3 class="should__card-title">Designing across the system</h3>
             <p class="should__card-body">Users experience systems, not screens.</p>
           </li>
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></svg>
+              <Icon name="grid" />
             </span>
             <h3 class="should__card-title">Creating consistency</h3>
             <p class="should__card-body">One language across every surface.</p>
           </li>
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></svg>
+              <Icon name="blocks" />
             </span>
             <h3 class="should__card-title">Making it modular &amp; scalable</h3>
             <p class="should__card-body">Compose, don't rebuild.</p>
           </li>
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v4H5M4 9l4-1M15 4v4h4M20 9l-4-1M9 20v-4H5M4 15l4 1M15 20v-4h4M20 15l-4 1" /></svg>
+              <Icon name="filter" />
             </span>
             <h3 class="should__card-title">Reducing friction in the funnel</h3>
             <p class="should__card-body">Simple to build on and change.</p>
           </li>
           <li class="should__card">
             <span class="should__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5M4 20l6-6" /></svg>
+              <Icon name="maximize" />
             </span>
             <h3 class="should__card-title">Scaling for future growth</h3>
             <p class="should__card-body">Grows with the product and the org.</p>
