@@ -32,19 +32,6 @@ const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '4160f832-1ebc-42d7-bcb4
           <ul class="contact__info">
             <li class="info">
               <span class="info__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 7 9 6 9-6" />
-                </svg>
-              </span>
-              <span class="info__text">
-                <span class="info__label">Email</span>
-                <a class="info__value" href="mailto:hello@morgandenner.com">hello@morgandenner.com</a>
-              </span>
-            </li>
-
-            <li class="info">
-              <span class="info__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                   <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9.5h4v11H3v-11zm6 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91H9v-11z" />
                 </svg>
@@ -65,7 +52,12 @@ const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '4160f832-1ebc-42d7-bcb4
               </span>
               <span class="info__text">
                 <span class="info__label">Availability</span>
-                <span class="info__value info__value--plain">Open to fractional, coaching, and advisory work</span>
+                <ul class="pills">
+                  <li class="pill">Full-time</li>
+                  <li class="pill">Fractional</li>
+                  <li class="pill">Advisory</li>
+                  <li class="pill">Coaching</li>
+                </ul>
               </span>
             </li>
           </ul>
@@ -89,6 +81,14 @@ const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '4160f832-1ebc-42d7-bcb4
               <button type="submit" class="btn btn--primary form__submit">Send message</button>
               <p id="cf-status" class="form__status" role="status" aria-live="polite"></p>
             </form>
+          </div>
+        </div>
+
+        <div class="booking">
+          <h2 class="t-h3 booking__title">Book a call</h2>
+          <p class="booking__lead">Prefer to grab a time directly? Pick a slot that works for you.</p>
+          <div class="booking__embed">
+            <script is:inline src="https://embed.ycb.me" async data-domain="problemops" data-displaymode="auto"></script>
           </div>
         </div>
       </div>
@@ -128,7 +128,7 @@ const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '4160f832-1ebc-42d7-bcb4
   }
   .info {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
   }
   .info__icon {
@@ -163,8 +163,21 @@ const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '4160f832-1ebc-42d7-bcb4
   a.info__value:hover {
     color: var(--accent);
   }
-  .info__value--plain {
-    font-size: 1.15rem;
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .pill {
+    background: #fafdf8;
+    border: 1px solid #cfe0cd;
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-on-light);
   }
 
   /* Form card */
@@ -244,6 +257,30 @@ const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '4160f832-1ebc-42d7-bcb4
     color: #b4451f;
   }
 
+  .booking {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line-light);
+  }
+  .booking__title {
+    color: var(--text-on-light);
+  }
+  .booking__lead {
+    margin-top: 0.75rem;
+    max-width: 52ch;
+    color: var(--muted-on-light);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .booking__embed {
+    margin-top: 1.75rem;
+    min-height: 600px;
+  }
+  .booking__embed :global(iframe) {
+    width: 100%;
+    border: 0;
+  }
+
   @media (min-width: 880px) {
     .contact__grid {
       grid-template-columns: 1fr 1fr;
@@ -279,7 +316,7 @@ const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '4160f832-1ebc-42d7-bcb4
     }
 
     if (!key) {
-      setStatus("The form isn't connected yet — please email hello@morgandenner.com directly.", 'err');
+      setStatus("The form isn't connected yet. Please reach out on LinkedIn for now.", 'err');
       return;
     }
 
@@ -310,10 +347,10 @@ const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '4160f832-1ebc-42d7-bcb4
         setStatus("Thanks! Your message is on its way.", 'ok');
         form.reset();
       } else {
-        setStatus('Something went wrong. Please email hello@morgandenner.com instead.', 'err');
+        setStatus('Something went wrong. Please try again, or reach out on LinkedIn.', 'err');
       }
     } catch {
-      setStatus('Something went wrong. Please email hello@morgandenner.com instead.', 'err');
+      setStatus('Something went wrong. Please try again, or reach out on LinkedIn.', 'err');
     } finally {
       if (btn) btn.disabled = false;
     }
