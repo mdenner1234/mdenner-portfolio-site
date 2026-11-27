@@ -2,7 +2,8 @@
 interface Props {
   title?: string;
   body?: string;
-  image?: string;
+  video?: string;
+  poster?: string;
   imageAlt?: string;
   ctaLabel?: string;
   ctaHref?: string;
@@ -11,8 +12,9 @@ interface Props {
 const {
   title = 'The world needs teams who drive progress together',
   body = "If you're interested in working with me in any capacity, drop me a line and we'll connect. I'm happy to discuss any potential work or partnership opportunities.",
-  image = '/images/home/cta-photo.jpg',
-  imageAlt = 'A trail winding through a sunlit forest',
+  video = '/videos/cta-morgan.mp4',
+  poster = '/videos/cta-morgan-poster.jpg',
+  imageAlt = 'Morgan Denner',
   ctaLabel = "Let's Work Together",
   ctaHref = '/contact',
 } = Astro.props;
@@ -28,7 +30,17 @@ const {
 
     <div class="cta__media">
       <span class="cta__panel" aria-hidden="true"></span>
-      <img class="cta__img" src={image} alt={imageAlt} width="560" height="520" loading="lazy" />
+      <video
+        class="cta__video"
+        poster={poster}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={imageAlt}
+      >
+        <source data-src={video} type="video/mp4" />
+      </video>
     </div>
   </div>
 </section>
@@ -69,7 +81,8 @@ const {
     background: var(--accent-soft);
     z-index: 0;
   }
-  .cta__img {
+  .cta__video {
+    display: block;
     position: absolute;
     left: 9.7%;
     top: 9%;
@@ -78,6 +91,7 @@ const {
     object-fit: cover;
     border: 2px dashed var(--frame-dash);
     border-radius: 2px;
+    background: var(--surface);
     z-index: 1;
   }
 
@@ -96,10 +110,43 @@ const {
     .cta__panel {
       display: none;
     }
-    .cta__img {
+    .cta__video {
       position: static;
       width: 100%;
       aspect-ratio: 560 / 520;
     }
   }
 </style>
+
+<script>
+  // Load and play the CTA video only when it nears the viewport, so the
+  // bytes never slow the initial page load. The poster shows until then.
+  const vid = document.querySelector('.cta__video') as HTMLVideoElement | null;
+  if (vid) {
+    const start = () => {
+      vid.querySelectorAll('source').forEach((s) => {
+        const el = s as HTMLSourceElement;
+        if (el.dataset.src && !el.getAttribute('src')) el.setAttribute('src', el.dataset.src);
+      });
+      vid.load();
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              start();
+              obs.disconnect();
+            }
+          });
+        },
+        { rootMargin: '300px' }
+      );
+      io.observe(vid);
+    } else {
+      start();
+    }
+  }
+</script>
