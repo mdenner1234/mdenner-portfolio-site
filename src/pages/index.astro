@@ -5,16 +5,22 @@ import Footer from '../components/Footer.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 
 const logos = [
-  { src: '/images/home/logo-cvs.png', alt: 'CVS Health', w: 168, h: 22 },
-  { src: '/images/home/logo-google.png', alt: 'Google', w: 79, h: 26 },
-  { src: '/images/home/logo-hp.png', alt: 'HP', w: 30, h: 30 },
-  { src: '/images/home/logo-johndeere.png', alt: 'John Deere', w: 40, h: 30 },
-  { src: '/images/home/logo-kroger.png', alt: 'Kroger', w: 36, h: 30 },
-  { src: '/images/home/logo-mcgraw.png', alt: 'McGraw Hill', w: 30, h: 30 },
-  { src: '/images/home/logo-microsoft.png', alt: 'Microsoft', w: 112, h: 24 },
-  { src: '/images/home/logo-monday.png', alt: 'monday.com', w: 120, h: 22 },
-  { src: '/images/home/logo-pinterest.png', alt: 'Pinterest', w: 94, h: 24 },
-  { src: '/images/home/logo-zapier.png', alt: 'Zapier', w: 61, h: 28 },
+  { src: '/images/logos/aetna.svg', alt: 'Aetna' },
+  { src: '/images/logos/answerlab.svg', alt: 'AnswerLab' },
+  { src: '/images/logos/charles-schwab.svg', alt: 'Charles Schwab' },
+  { src: '/images/logos/chewy.svg', alt: 'Chewy' },
+  { src: '/images/logos/cvs-health.svg', alt: 'CVS Health' },
+  { src: '/images/logos/google.svg', alt: 'Google' },
+  { src: '/images/logos/john-deere.svg', alt: 'John Deere' },
+  { src: '/images/logos/kroger.svg', alt: 'Kroger' },
+  { src: '/images/logos/mcgraw-hill.svg', alt: 'McGraw Hill' },
+  { src: '/images/logos/microsoft.svg', alt: 'Microsoft' },
+  { src: '/images/logos/monday.svg', alt: 'monday.com' },
+  { src: '/images/logos/pinterest.svg', alt: 'Pinterest' },
+  { src: '/images/logos/state-farm.svg', alt: 'State Farm' },
+  { src: '/images/logos/user-zoom.svg', alt: 'UserZoom' },
+  { src: '/images/logos/walmart.svg', alt: 'Walmart' },
+  { src: '/images/logos/zapier.svg', alt: 'Zapier' },
 ];
 
 const stats = [
@@ -72,7 +78,7 @@ const profilePage = {
               {
                 logos.map((l) => (
                   <li>
-                    <img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy" />
+                    <img src={l.src} alt={l.alt} loading="lazy" />
                   </li>
                 ))
               }
