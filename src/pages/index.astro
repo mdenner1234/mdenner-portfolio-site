@@ -1,0 +1,491 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+
+const logos = [
+  { src: '/images/home/logo-cvs.png', alt: 'CVS Health', w: 168, h: 22 },
+  { src: '/images/home/logo-google.png', alt: 'Google', w: 79, h: 26 },
+  { src: '/images/home/logo-hp.png', alt: 'HP', w: 30, h: 30 },
+  { src: '/images/home/logo-johndeere.png', alt: 'John Deere', w: 40, h: 30 },
+  { src: '/images/home/logo-kroger.png', alt: 'Kroger', w: 36, h: 30 },
+  { src: '/images/home/logo-mcgraw.png', alt: 'McGraw Hill', w: 30, h: 30 },
+  { src: '/images/home/logo-microsoft.png', alt: 'Microsoft', w: 112, h: 24 },
+  { src: '/images/home/logo-monday.png', alt: 'monday.com', w: 120, h: 22 },
+  { src: '/images/home/logo-pinterest.png', alt: 'Pinterest', w: 94, h: 24 },
+  { src: '/images/home/logo-zapier.png', alt: 'Zapier', w: 61, h: 28 },
+];
+
+const stats = [
+  { n: '2,000', unit: 'leaders', line: 'developed and empowered for the future of work' },
+  { n: '160', unit: 'projects', line: 'with startups, communities, nonprofits, and enterprise teams' },
+  { n: '13', unit: 'years', line: 'Building and scaling product teams who share power together' },
+];
+
+const testimonials = [
+  { quote: "Morgan doesn't just talk about psychological safety, agile, and product thinking; he lives it, and embodies every principle he teaches.", img: '/images/home/avatar-1.jpg', variant: 'soft' },
+  { quote: 'Morgan has an unrivaled ability to apply empathy, build trust, elicit customer needs, feedback and input in cultivating a truly participatory design.', img: '/images/home/avatar-2.jpg', variant: 'dark' },
+  { quote: "He fostered an environment of collaboration and experimentation where anyone's idea could be heard, tested, and refined.", img: '/images/home/avatar-3.jpg', variant: 'dark' },
+  { quote: 'Morgan is a great visionary and an advocate for the UX community...he maintains just the right balance between autonomy and guidance to figure things out on their own.', img: '/images/home/avatar-4.jpg', variant: 'soft' },
+  { quote: 'His work designing workflows significantly improved team efficiency and cross-functional collaboration. He brings a rare mix of versatility, diligence, and integrity to the table.', img: '/images/home/avatar-5.jpg', variant: 'soft' },
+  { quote: "His attention to detail and ability to look at everything from a user's perspective to provide the best possible UX and workflow was essential.", img: '/images/home/avatar-6.png', variant: 'dark' },
+];
+
+const projects = [
+  { title: "Coaching Tomorrow's Agile Team Leaders", img: '/images/home/project-coaching.jpg', href: '/empowered-team-culture' },
+  { title: 'Common Language of Professional Development', img: '/images/home/project-common-language.jpg', href: '/a-language-of-teamwork' },
+  { title: 'Streamlining Medical Billing', img: '/images/home/project-medical-billing.jpg', href: '/medical-billing-flows' },
+];
+
+const title = 'Morgan Denner — Product Design Engineer & Empowered-Team Builder';
+const description =
+  'I help startups, nonprofits, and enterprise teams build empowered, cross-functional agile teams and the product engineering culture to ship what matters.';
+
+const profilePage = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Morgan Denner',
+    jobTitle: 'Product Design Engineer & Team Builder',
+    url: 'https://morgandenner.com/',
+  },
+};
+---
+
+<BaseLayout {title} {description} path="/" type="profile">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(profilePage)} />
+
+  <Nav />
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 class="t-h1 hero__title">Empowering teams to solve the world's problems</h1>
+
+          <div class="hero__proof">
+            <p class="hero__proof-label">People I've coached are changing the world at</p>
+            <ul class="hero__logos">
+              {
+                logos.map((l) => (
+                  <li>
+                    <img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy" />
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/contact">Let's Work Together</a>
+            <a class="btn btn--soft" href="/work">Work Examples</a>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <span class="hero__panel" aria-hidden="true"></span>
+          <img
+            class="hero__img"
+            src="/images/home/hero-illustration.jpg"
+            alt="Illustrated portrait of Morgan Denner"
+            width="480"
+            height="640"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section class="impact">
+      <div class="container">
+        <h2 class="t-h2 impact__title">Making impact, one team at a time</h2>
+        <ul class="impact__grid">
+          {
+            stats.map((s) => (
+              <li class="stat">
+                <p class="stat__figure">
+                  <span class="stat__num">{s.n}</span>
+                  <span class="stat__unit">{s.unit}</span>
+                </p>
+                <p class="stat__line">{s.line}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about">
+      <div class="container about__grid">
+        <div class="about__media">
+          <span class="about__panel" aria-hidden="true"></span>
+          <img
+            class="about__img"
+            src="/images/home/about.jpg"
+            alt="Morgan facilitating a team working session"
+            width="520"
+            height="620"
+            loading="lazy"
+          />
+        </div>
+        <div class="about__copy">
+          <h2 class="t-h2">People are at the heart of the work</h2>
+          <p class="t-body about__body">
+            The best teams in the world work together to solve problems. They share values,
+            beliefs, and behaviors. They span across functions. I build team cultures that drive
+            the progress they make together and serve each others' growth. As a contributor and a
+            leader, I work to iteratively bring value and empower others.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="t-h2 testimonials__title">What others say</h2>
+        <ul class="tcards">
+          {
+            testimonials.map((t) => (
+              <li class={`tcard tcard--${t.variant}`}>
+                <img class="tcard__avatar" src={t.img} alt="" width="75" height="75" loading="lazy" />
+                <blockquote class="tcard__quote">{t.quote}</blockquote>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="work section">
+      <div class="container">
+        <h2 class="t-h2 work__title">Work examples of team-based problem solving</h2>
+        <ul class="work__list">
+          {
+            projects.map((p) => (
+              <li>
+                <a class="project" href={p.href}>
+                  <img class="project__img" src={p.img} alt={p.title} width="1280" height="560" loading="lazy" />
+                  <div class="project__body">
+                    <h3 class="project__name">{p.title}</h3>
+                    <span class="project__view">View</span>
+                  </div>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <ClosingCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--paper);
+  }
+  .hero__grid {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 6.5rem);
+  }
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .hero__title {
+    color: var(--text-on-light);
+    max-width: 13ch;
+  }
+  .hero__proof-label {
+    color: var(--body-green);
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  }
+  .hero__logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 40px;
+    margin-top: 18px;
+  }
+  .hero__logos img {
+    height: 26px;
+    width: auto;
+    object-fit: contain;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .hero__media {
+    position: relative;
+    width: min(100%, 502px);
+    aspect-ratio: 502 / 662;
+    margin-inline: auto;
+  }
+  .hero__panel,
+  .hero__img {
+    position: absolute;
+    width: 95.6%;
+    aspect-ratio: 480 / 640;
+  }
+  .hero__panel {
+    left: 4.4%;
+    top: 3.3%;
+    background: var(--accent-soft);
+    z-index: 0;
+  }
+  .hero__img {
+    left: 0;
+    top: 0;
+    object-fit: cover;
+    border: 2px dashed var(--frame-dash);
+    border-radius: 2px;
+    z-index: 1;
+  }
+  @media (min-width: 1000px) {
+    .hero__grid {
+      grid-template-columns: 1fr minmax(420px, 502px);
+      gap: 72px;
+    }
+  }
+
+  /* ---------- Impact ---------- */
+  .impact {
+    color: var(--text-on-dark);
+    background-image:
+      linear-gradient(180deg, rgba(14, 36, 26, 0.25) 0%, rgba(14, 36, 26, 0.9) 100%),
+      linear-gradient(rgba(15, 42, 30, 0.86), rgba(15, 42, 30, 0.86)),
+      url('/images/home/impact-texture.jpg');
+    background-size: cover;
+    background-position: center;
+    padding-block: clamp(3.5rem, 8vw, 5.5rem);
+  }
+  .impact__title {
+    color: var(--text-on-dark);
+  }
+  .impact__grid {
+    display: grid;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .stat {
+    background: var(--accent-soft);
+    border-radius: 20px;
+    padding: 34px;
+  }
+  .stat__figure {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .stat__num {
+    font-size: clamp(2.5rem, 4.5vw, 3rem);
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat__unit {
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+  .stat__line {
+    margin-top: 12px;
+    color: var(--quote-on-light);
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.6;
+  }
+  @media (min-width: 720px) {
+    .impact__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---------- About ---------- */
+  .about {
+    background: var(--paper);
+  }
+  .about__grid {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+  .about__media {
+    position: relative;
+    width: min(100%, 540px);
+    aspect-ratio: 540 / 640;
+    margin-inline: auto;
+  }
+  .about__panel,
+  .about__img {
+    position: absolute;
+    width: 96.3%;
+    aspect-ratio: 520 / 620;
+  }
+  .about__panel {
+    left: 3.7%;
+    top: 3.5%;
+    background: var(--accent-soft);
+    z-index: 0;
+  }
+  .about__img {
+    left: 0;
+    top: 0;
+    object-fit: cover;
+    border: 2px dashed var(--frame-dash);
+    border-radius: 2px;
+    z-index: 1;
+  }
+  .about__body {
+    margin-top: 12px;
+    color: var(--body-green);
+  }
+  @media (min-width: 1000px) {
+    .about__grid {
+      grid-template-columns: minmax(420px, 540px) 1fr;
+      gap: 80px;
+    }
+  }
+
+  /* ---------- Testimonials ---------- */
+  .testimonials {
+    background: var(--ink);
+    color: var(--text-on-dark);
+    border-top: 1px solid var(--line-light);
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+  .testimonials__title {
+    color: var(--text-on-dark);
+  }
+  .tcards {
+    display: grid;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .tcard {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-radius: 4px;
+    padding: 28px;
+    min-height: 160px;
+  }
+  .tcard--soft {
+    background: var(--accent-soft);
+    color: var(--quote-on-light);
+  }
+  .tcard--dark {
+    background: var(--ink-2);
+    color: var(--quote-on-dark);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .tcard__avatar {
+    flex-shrink: 0;
+    width: 75px;
+    height: 75px;
+    border-radius: 999px;
+    object-fit: cover;
+  }
+  .tcard__quote {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.6;
+  }
+  @media (min-width: 760px) {
+    .tcards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ---------- Selected Work ---------- */
+  .work {
+    background: var(--paper);
+  }
+  .work__list {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin-top: 40px;
+  }
+  .project {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 2px;
+    border: 2px dashed var(--frame-dash);
+    aspect-ratio: 1280 / 560;
+    min-height: 300px;
+    text-decoration: none;
+  }
+  .project__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms ease;
+  }
+  .project::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(14, 36, 26, 0) 0%,
+      rgba(14, 36, 26, 0.25) 40%,
+      rgba(14, 36, 26, 0.95) 100%
+    );
+  }
+  .project:hover .project__img {
+    transform: scale(1.03);
+  }
+  .project__body {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.5rem, 3vw, 3rem);
+  }
+  .project__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--project-title);
+  }
+  .project__view {
+    flex-shrink: 0;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    padding: 14px 24px;
+    border-radius: 4px;
+  }
+  .project:hover .project__view {
+    background: var(--accent-soft-hover);
+  }
+</style>

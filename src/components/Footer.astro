@@ -1,0 +1,138 @@
+---
+const links = [
+  { href: '/', label: 'Home', ext: false },
+  { href: '/about', label: 'About Me', ext: false },
+  { href: '/contact', label: "Let's Work Together", ext: false },
+  { href: '/work', label: 'Work Examples', ext: false },
+  { href: 'https://problemops.com', label: 'ProblemOps', ext: true },
+  { href: 'https://techfleet.org', label: 'Tech Fleet', ext: true },
+  { href: '/contact', label: 'Contact', ext: false },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <p class="footer__word">Morgan Denner</p>
+        <p class="footer__tag">
+          I'm a human-centered product design engineer and team builder. I believe in empowering
+          teams to share the ownership and decide together. Let's work together and build
+          team-driven culture.
+        </p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer">
+        {
+          links.map((l) =>
+            l.ext ? (
+              <a href={l.href} rel="noopener" target="_blank">
+                {l.label}
+              </a>
+            ) : (
+              <a href={l.href}>{l.label}</a>
+            ),
+          )
+        }
+      </nav>
+
+      <a
+        class="footer__linkedin"
+        href="https://www.linkedin.com/in/morgandenner"
+        aria-label="Morgan Denner on LinkedIn"
+        rel="me noopener"
+        target="_blank"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"
+          ></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="footer__bottom">
+      <span>Copyright &copy; {year} Morgan Denner - All Rights Reserved</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink);
+    color: var(--text-on-dark);
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .footer__top {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .footer__brand {
+    max-width: 500px;
+  }
+  .footer__word {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    letter-spacing: 0.24px;
+  }
+  .footer__tag {
+    margin-top: 12px;
+    color: var(--paper);
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    line-height: 1.6;
+  }
+  .footer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .footer__nav a {
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    color: var(--text-on-dark);
+    text-decoration: none;
+    width: fit-content;
+    transition: color 150ms ease;
+  }
+  .footer__nav a:hover {
+    color: var(--accent-soft);
+  }
+  .footer__linkedin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--muted-on-dark);
+    color: var(--text-on-dark);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .footer__linkedin:hover {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .footer__bottom {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-dark);
+    color: var(--muted-on-dark);
+    font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+  }
+
+  @media (min-width: 860px) {
+    .footer__top {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px;
+    }
+    .footer__brand {
+      flex: 1 1 0;
+    }
+  }
+</style>

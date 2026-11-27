@@ -1,0 +1,177 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About Me' },
+  { href: '/work-with-me', label: 'Work With Me', chevron: true },
+  { href: '/work', label: 'Work Examples' },
+];
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+---
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__wordmark">MORGAN DENNER</a>
+
+    <button
+      class="nav__burger"
+      aria-label="Open menu"
+      aria-controls="site-menu"
+      aria-expanded="false"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="site-menu" class="nav__menu" aria-label="Primary">
+      <ul class="nav__list">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="nav__link"
+                aria-current={isActive(l.href) ? 'page' : undefined}
+              >
+                {l.label}
+                {l.chevron && (
+                  <svg class="nav__chev" viewBox="0 0 15 15" width="14" height="14" aria-hidden="true">
+                    <path
+                      d="M3.6 5.3 7.5 9.1l3.9-3.8"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-light);
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 88px;
+  }
+  .nav__wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.16px;
+    color: var(--text-on-light);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+  }
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--muted-on-light);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+  .nav__link:hover,
+  .nav__link[aria-current='page'] {
+    color: var(--ink);
+  }
+  .nav__chev {
+    margin-top: 1px;
+  }
+  .nav__cta {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--paper);
+    background: var(--accent);
+    padding: 13px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease;
+  }
+  .nav__cta:hover {
+    background: var(--ink-2);
+  }
+  .nav__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .nav__burger span {
+    width: 24px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 920px) {
+    .nav__burger {
+      display: flex;
+    }
+    .nav__menu {
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line-light);
+      display: none;
+    }
+    .nav__menu.is-open {
+      display: block;
+    }
+    .nav__list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 16px var(--gutter) 28px;
+    }
+    .nav__link {
+      font-size: 1.25rem;
+      padding-block: 10px;
+      color: var(--ink);
+    }
+    .nav__cta {
+      margin-top: 10px;
+    }
+  }
+</style>
+
+<script>
+  const burger = document.querySelector('.nav__burger');
+  const menu = document.getElementById('site-menu');
+  burger?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', String(!!open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>

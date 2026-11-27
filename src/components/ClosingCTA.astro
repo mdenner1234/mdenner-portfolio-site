@@ -1,0 +1,90 @@
+---
+interface Props {
+  title?: string;
+  body?: string;
+  image?: string;
+  imageAlt?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  title = 'The world needs teams who drive progress together',
+  body = "If you're interested in working with me in any capacity, drop me a line and we'll connect. I'm happy to discuss any potential work or partnership opportunities.",
+  image = '/images/home/cta-photo.jpg',
+  imageAlt = 'A trail winding through a sunlit forest',
+  ctaLabel = "Let's Work Together",
+  ctaHref = '/contact',
+} = Astro.props;
+---
+
+<section class="cta">
+  <div class="container cta__grid">
+    <div class="cta__statement">
+      <h2 class="t-h2 cta__title">{title}</h2>
+      <p class="t-body cta__body">{body}</p>
+      <a class="btn btn--soft" href={ctaHref}>{ctaLabel}</a>
+    </div>
+
+    <div class="cta__media">
+      <span class="cta__panel" aria-hidden="true"></span>
+      <img class="cta__img" src={image} alt={imageAlt} width="560" height="520" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    background: var(--ink);
+    color: var(--text-on-dark);
+  }
+  .cta__grid {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+  .cta__title {
+    color: var(--text-on-dark);
+    max-width: 20ch;
+  }
+  .cta__body {
+    margin-top: 16px;
+    margin-bottom: 32px;
+    color: var(--cta-body);
+    max-width: 46ch;
+  }
+  .cta__media {
+    position: relative;
+    width: min(100%, 620px);
+    aspect-ratio: 620 / 560;
+    margin-inline: auto;
+  }
+  .cta__panel {
+    position: absolute;
+    left: 13%;
+    top: 13%;
+    width: 90%;
+    aspect-ratio: 560 / 520;
+    background: var(--accent-soft);
+    z-index: 0;
+  }
+  .cta__img {
+    position: absolute;
+    left: 9.7%;
+    top: 9%;
+    width: 90%;
+    aspect-ratio: 560 / 520;
+    object-fit: cover;
+    border: 2px dashed var(--frame-dash);
+    border-radius: 2px;
+    z-index: 1;
+  }
+
+  @media (min-width: 940px) {
+    .cta__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  image = '/images/home/hero-illustration.jpg',
+  type = 'website',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://morgandenner.com');
+const canonical = new URL(path, site).href;
+const ogImage = new URL(image, site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Morgan Denner',
+  url: site.href,
+  image: ogImage,
+  jobTitle: 'Product Design Engineer & Team Builder',
+  description:
+    'Morgan Denner builds empowered, cross-functional agile teams and the product engineering culture that helps them ship.',
+  knowsAbout: [
+    'Empowered teams',
+    'Team building',
+    'Agile teams',
+    'Product engineering',
+    'Product design',
+    'UX design',
+    'Coaching',
+    'Facilitation',
+  ],
+  sameAs: [
+    'https://www.linkedin.com/in/morgandenner',
+    'https://problemops.com',
+    'https://techfleet.org',
+  ],
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Morgan Denner',
+  url: site.href,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#14362a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="Morgan Denner" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script type="application/ld+json" set:html={JSON.stringify(website)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>
