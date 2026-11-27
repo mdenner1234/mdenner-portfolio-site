@@ -1,0 +1,483 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PlanningCTA from '../../components/PlanningCTA.astro';
+
+const whoCards = [
+  { title: 'Communities', body: 'Grassroots communities are the heart of teamwork and collaboration.' },
+  { title: 'Enterprise teams', body: 'Cross-functional groups maturing their agility, ownership, and delivery must stay aligned.' },
+  { title: 'Founders', body: 'People navigating their own business outcomes need guidance.' },
+  { title: 'Startups', body: 'Teams building something from nothing need to validate their ideas constantly.' },
+];
+
+const tools = [
+  'Aikido', 'Astro', 'AWS', 'Azure', 'Claude', 'Codex', 'Cursor', 'DigitalOcean', 'Figma',
+  'Framer', 'GitHub', 'Google Analytics', 'Linear', 'Metabase', 'Mixpanel', 'Next.js', 'Ollama',
+  'OpenRouter', 'PostgreSQL', 'React', 'Sanity', 'Storybook', 'Supabase', 'Tailwind CSS',
+  'TypeScript', 'Vercel', 'Webflow',
+].map((name) => ({
+  name,
+  slug: name.toLowerCase().replace('.js', 'js').replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''),
+}));
+
+const deliverables = [
+  { title: 'Data engineering', body: 'Clean, well-modeled data pipelines so the business can trust its numbers and build on a solid foundation.' },
+  { title: 'Enterprise architecture', body: 'Patterns, standards, and boundaries that keep the system consistent as it scales.' },
+  { title: 'Maintenance', body: "Infrastructure that's documented, observable, clean, and easy to change, so teams aren't afraid to touch it." },
+  { title: 'Bug catching', body: 'Automated pipelines with quality gates that catch issues before they ever reach production.' },
+  { title: 'Secure code', body: 'Security built in from the start, not bolted on, protecting your data and your business assets.' },
+];
+
+const title = 'Product Design Engineering — Work With Morgan Denner';
+const description =
+  "Support your mission-critical business functions through better technology. Don't just vibe code: architect. Product engineering at scale from Morgan Denner.";
+---
+
+<BaseLayout {title} {description} path="/work-with-me/product-engineering" type="profile">
+  <Nav />
+
+  <main id="main">
+    <!-- Hero -->
+    <header class="pe-hero">
+      <div class="pe-hero__media" aria-hidden="true">
+        <img class="pe-hero__ui pe-hero__ui--1" src="/images/wwm/product-engineering/hero-1.jpg" alt="" loading="eager" />
+        <img class="pe-hero__ui pe-hero__ui--2" src="/images/wwm/product-engineering/hero-2.jpg" alt="" loading="eager" />
+        <img class="pe-hero__ui pe-hero__ui--3" src="/images/wwm/product-engineering/hero-3.jpg" alt="" loading="eager" />
+      </div>
+      <div class="pe-hero__scrim" aria-hidden="true"></div>
+      <div class="container pe-hero__inner">
+        <div class="pe-hero__text">
+          <h1 class="t-h1 pe-hero__title">Product Design Engineering</h1>
+          <p class="pe-hero__sub">
+            Support your mission-critical business functions through better technology. Don't just
+            vibe code: architect!
+          </p>
+          <a class="btn btn--primary" href="/contact">Let's Work Together</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="container stats__row">
+        <div class="stat"><span class="stat__num">2,000+</span><span class="stat__lbl">leaders empowered</span></div>
+        <div class="stat"><span class="stat__num">160+</span><span class="stat__lbl">projects delivered</span></div>
+        <div class="stat"><span class="stat__num">13 yrs</span><span class="stat__lbl">building teams</span></div>
+        <div class="stat"><span class="stat__num">40+</span><span class="stat__lbl">teams matured</span></div>
+      </div>
+    </section>
+
+    <!-- Who I work with -->
+    <section class="who">
+      <div class="container">
+        <h2 class="t-h2 who__title">Who I work with</h2>
+        <ul class="who__grid">
+          {
+            whoCards.map((c) => (
+              <li class="who__card">
+                <h3 class="who__card-title">{c.title}</h3>
+                <p class="who__card-body">{c.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Perspective -->
+    <section class="persp section">
+      <div class="container persp__grid">
+        <h2 class="t-h2 persp__title">Don't just vibe code: architect your vision!</h2>
+        <p class="persp__body">
+          It happens all of the time. You build an entire app in an hour, and ship it. Everything's
+          fine the first week. The second week, things start breaking. The third week, you can't get
+          your software stable. There are lots of perils when trusting your mission-critical software
+          to vibe coding. Duplicate logic, insecure data, brittle connections, and a horrible
+          experience. The product may demo well, but it becomes expensive to maintain, hard to scale,
+          and risky to operate. You could lose your entire business doing that. The good news is that
+          product engineering at scale is more accessible than ever. Teams can make secure, stable,
+          and reliable products faster and cheaper. The right approach is engineering your products
+          and services through proper architecture.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="tools section">
+      <div class="container">
+        <h2 class="t-h2 tools__title">Driven by the best tools for the job</h2>
+        <ul class="tools__grid">
+          {
+            tools.map((t) => (
+              <li class="tool">
+                <img class="tool__logo" src={`/images/wwm/logos/${t.slug}.png`} alt="" width="40" height="40" loading="lazy" />
+                <span class="tool__name">{t.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- You should be -->
+    <section class="should section">
+      <div class="container">
+        <h2 class="t-h2 should__title">You should be...</h2>
+        <ul class="should__grid">
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5Z" /><path d="m3.3 7 8.7 5 8.7-5M12 22V12" /></svg>
+            </span>
+            <h3 class="should__card-title">Making products that last</h3>
+            <p class="should__card-body">Building something that survives all of the users you want to sell to is a feat in and of itself.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8" /></svg>
+            </span>
+            <h3 class="should__card-title">Closing the code gap</h3>
+            <p class="should__card-body">There should be one source of truth from pixel to production.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5 3 21l4.5-1.5M14 6l4 4M6.5 12.5 11.5 7.5a7 7 0 0 1 6-2 7 7 0 0 1-2 6l-5 5-2-2-1 1-2-2 1-1Z" /></svg>
+            </span>
+            <h3 class="should__card-title">Shipping and learning often</h3>
+            <p class="should__card-body">Getting things into users' hands and learning how to pivot.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a8 8 0 1 0-8-8M12 14l4-4" /><path d="M4 14a8 8 0 0 0 16 0" /></svg>
+            </span>
+            <h3 class="should__card-title">Delivering quality at speed</h3>
+            <p class="should__card-body">Balancing the quality at speed helps your business thrive.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg>
+            </span>
+            <h3 class="should__card-title">Securing your business assets</h3>
+            <p class="should__card-body">Security is more important than ever, and ensures survival.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Deliverables -->
+    <section class="deliv section">
+      <div class="container">
+        <h2 class="t-h2 deliv__title">Deliverables for Product Engineering</h2>
+        <ul class="deliv__grid">
+          {
+            deliverables.map((d) => (
+              <li class="deliv__card">
+                <h3 class="deliv__card-title">{d.title}</h3>
+                <p class="deliv__card-body">{d.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <PlanningCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .pe-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(420px, 55vw, 540px);
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .pe-hero__media {
+    position: absolute;
+    inset: 0 -4% 0 38%;
+    z-index: 0;
+  }
+  .pe-hero__ui {
+    position: absolute;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    object-fit: cover;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .pe-hero__ui--1 {
+    width: 64%;
+    top: -8%;
+    right: 0;
+    aspect-ratio: 840 / 580;
+  }
+  .pe-hero__ui--2 {
+    width: 42%;
+    bottom: -12%;
+    right: -2%;
+    aspect-ratio: 540 / 330;
+    z-index: 1;
+  }
+  .pe-hero__ui--3 {
+    width: 36%;
+    bottom: 6%;
+    left: 4%;
+    aspect-ratio: 470 / 300;
+    z-index: 2;
+  }
+  .pe-hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background:
+      linear-gradient(180deg, rgba(11, 31, 22, 0) 50%, rgba(11, 31, 22, 0.35) 100%),
+      linear-gradient(-90deg, rgba(11, 31, 22, 0.92) 0%, rgba(11, 31, 22, 0.55) 34%, rgba(11, 31, 22, 0) 66%);
+  }
+  .pe-hero__inner {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+  .pe-hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 30rem;
+  }
+  .pe-hero__title {
+    color: var(--text-on-dark);
+  }
+  .pe-hero__sub {
+    color: #e6f0e4;
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Stats */
+  .stats {
+    background: var(--surface);
+  }
+  .stats__row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1rem;
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .stat__num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat__lbl {
+    color: var(--muted-on-light);
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  /* Who I work with */
+  .who {
+    background:
+      linear-gradient(180deg, rgba(14, 36, 26, 0.25) 0%, rgba(14, 36, 26, 0.9) 100%),
+      linear-gradient(rgba(15, 42, 30, 0.86), rgba(15, 42, 30, 0.86)),
+      url('/images/wwm/who-texture.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-on-dark);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+  .who__title {
+    color: var(--text-on-dark);
+  }
+  .who__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+  .who__card {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 30px;
+  }
+  .who__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--ink);
+  }
+  .who__card-body {
+    margin-top: 0.6rem;
+    color: var(--quote-on-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Perspective */
+  .persp {
+    background: var(--paper);
+  }
+  .persp__grid {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  .persp__title {
+    color: var(--text-on-light);
+  }
+  .persp__body {
+    color: var(--muted-on-light);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* Tools */
+  .tools {
+    background: var(--surface);
+  }
+  .tools__title {
+    color: var(--text-on-light);
+    text-align: center;
+  }
+  .tools__grid {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    justify-items: center;
+  }
+  .tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+  }
+  .tool__logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  .tool__name {
+    font-size: 0.78rem;
+    color: var(--muted-on-light);
+  }
+
+  /* You should be */
+  .should {
+    background: var(--ink);
+    color: var(--text-on-dark);
+  }
+  .should__title {
+    color: var(--text-on-dark);
+  }
+  .should__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .should__card {
+    background: var(--ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .should__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .should__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-on-dark);
+  }
+  .should__card-body {
+    color: var(--cta-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Deliverables */
+  .deliv {
+    background: var(--paper);
+  }
+  .deliv__title {
+    color: var(--text-on-light);
+  }
+  .deliv__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .deliv__card {
+    background: #fafdf8;
+    border: 1px solid var(--line-light);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .deliv__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-on-light);
+  }
+  .deliv__card-body {
+    margin-top: 0.6rem;
+    color: var(--muted-on-light);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 680px) {
+    .stats__row {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat + .stat {
+      padding-left: 2rem;
+      border-left: 1px solid var(--line-light);
+    }
+  }
+  @media (min-width: 900px) {
+    .persp__grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: start;
+    }
+  }
+  @media (max-width: 680px) {
+    .pe-hero__media {
+      opacity: 0.5;
+      inset: 0 -20% 0 20%;
+    }
+  }
+</style>

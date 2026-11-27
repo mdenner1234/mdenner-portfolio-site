@@ -1,13 +1,13 @@
 ---
 const path = Astro.url.pathname;
-const links = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About Me' },
-  { href: '/work-with-me', label: 'Work With Me', chevron: true },
-  { href: '/work', label: 'Work Examples' },
+const workChildren = [
+  { href: '/work-with-me/coaching', label: 'Coaching' },
+  { href: '/work-with-me/program-design', label: 'Program Design' },
+  { href: '/work-with-me/product-engineering', label: 'Product Engineering' },
+  { href: '/work-with-me/systems-design', label: 'Systems Design' },
 ];
-const isActive = (href: string) =>
-  href === '/' ? path === '/' : path.startsWith(href);
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const workActive = path.startsWith('/work-with-me');
 ---
 
 <header class="nav">
@@ -25,31 +25,49 @@ const isActive = (href: string) =>
 
     <nav id="site-menu" class="nav__menu" aria-label="Primary">
       <ul class="nav__list">
-        {
-          links.map((l) => (
-            <li>
-              <a
-                href={l.href}
-                class="nav__link"
-                aria-current={isActive(l.href) ? 'page' : undefined}
-              >
-                {l.label}
-                {l.chevron && (
-                  <svg class="nav__chev" viewBox="0 0 15 15" width="14" height="14" aria-hidden="true">
-                    <path
-                      d="M3.6 5.3 7.5 9.1l3.9-3.8"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                )}
-              </a>
-            </li>
-          ))
-        }
+        <li>
+          <a href="/" class="nav__link" aria-current={isActive('/') ? 'page' : undefined}>Home</a>
+        </li>
+        <li>
+          <a href="/about" class="nav__link" aria-current={isActive('/about') ? 'page' : undefined}>About Me</a>
+        </li>
+
+        <li class="nav__item nav__item--menu">
+          <button
+            type="button"
+            class="nav__link nav__toggle"
+            aria-expanded="false"
+            aria-controls="wwm-menu"
+            data-current={workActive ? 'page' : undefined}
+          >
+            Work With Me
+            <svg class="nav__chev" viewBox="0 0 15 15" width="14" height="14" aria-hidden="true">
+              <path
+                d="M3.6 5.3 7.5 9.1l3.9-3.8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <ul id="wwm-menu" class="nav__submenu">
+            {
+              workChildren.map((c) => (
+                <li>
+                  <a href={c.href} class="nav__sublink" aria-current={isActive(c.href) ? 'page' : undefined}>
+                    {c.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+
+        <li>
+          <a href="/work" class="nav__link" aria-current={isActive('/work') ? 'page' : undefined}>Work Examples</a>
+        </li>
         <li><a href="/contact" class="nav__cta">Contact</a></li>
       </ul>
     </nav>
@@ -100,8 +118,18 @@ const isActive = (href: string) =>
   .nav__link[aria-current='page'] {
     color: var(--ink);
   }
+  .nav__toggle {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .nav__toggle[data-current='page'] {
+    color: var(--ink);
+  }
   .nav__chev {
     margin-top: 1px;
+    transition: transform 150ms ease;
   }
   .nav__cta {
     font-family: var(--font-display);
@@ -134,6 +162,65 @@ const isActive = (href: string) =>
     border-radius: 2px;
   }
 
+  /* Dropdown */
+  .nav__item--menu {
+    position: relative;
+  }
+  .nav__submenu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .nav__submenu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: -12px;
+      min-width: 232px;
+      padding: 8px;
+      background: #fafdf8;
+      border: 1px solid var(--line-light);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(14, 36, 26, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 150ms ease, transform 150ms ease, visibility 150ms;
+    }
+    .nav__item--menu:hover .nav__submenu,
+    .nav__item--menu:focus-within .nav__submenu,
+    .nav__submenu.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav__item--menu:hover .nav__chev,
+    .nav__submenu.is-open ~ .nav__chev {
+      transform: rotate(180deg);
+    }
+    .nav__sublink {
+      display: block;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--text-on-light);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .nav__sublink:hover,
+    .nav__sublink[aria-current='page'] {
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+  }
+
   @media (max-width: 1023px) {
     .nav__burger {
       display: flex;
@@ -160,6 +247,29 @@ const isActive = (href: string) =>
       padding-block: 10px;
       color: var(--ink);
     }
+    .nav__item--menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .nav__submenu {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 2px 0 10px 16px;
+    }
+    .nav__sublink {
+      display: block;
+      padding: 8px 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--muted-on-light);
+      text-decoration: none;
+    }
+    .nav__sublink[aria-current='page'] {
+      color: var(--accent);
+    }
     .nav__cta {
       margin-top: 10px;
     }
@@ -173,5 +283,30 @@ const isActive = (href: string) =>
     const open = menu?.classList.toggle('is-open');
     burger.setAttribute('aria-expanded', String(!!open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+
+  // Work With Me dropdown (desktop: hover via CSS; click/keyboard toggles here)
+  const toggle = document.querySelector('.nav__toggle') as HTMLButtonElement | null;
+  const submenu = document.getElementById('wwm-menu');
+  const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+
+  toggle?.addEventListener('click', () => {
+    if (!isDesktop()) return;
+    const open = submenu?.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(!!open));
+  });
+  document.addEventListener('click', (e) => {
+    if (!isDesktop() || !submenu) return;
+    if (!(e.target as Element)?.closest('.nav__item--menu')) {
+      submenu.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && submenu?.classList.contains('is-open')) {
+      submenu.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.focus();
+    }
   });
 </script>

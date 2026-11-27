@@ -1,0 +1,104 @@
+---
+const bookingUrl = 'https://problemops.youcanbook.me';
+const steps = [
+  'Book a free 30-minute planning session',
+  'Let’s define "Done" for working together',
+  'Put the plan into action',
+];
+---
+
+<section class="plan">
+  <div class="container">
+    <div class="plan__head">
+      <h2 class="t-h1 plan__title">Free 30-Minute Planning Session</h2>
+      <p class="plan__body">
+        Let's take action together. Share your toughest challenges and barriers. Tell me what is
+        keeping you from delivering your best work. We can make a plan together and define
+        &ldquo;Done&rdquo;.
+      </p>
+    </div>
+
+    <ol class="plan__steps">
+      {
+        steps.map((s, i) => (
+          <li class="plan__step">
+            <span class="plan__num">{i + 1}</span>
+            <span class="plan__text">{s}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <a class="btn btn--primary plan__cta" href={bookingUrl} target="_blank" rel="noopener">
+      Book a Session
+    </a>
+  </div>
+</section>
+
+<style>
+  .plan {
+    background: var(--ink);
+    color: var(--text-on-dark);
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+  .plan__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .plan__title {
+    color: var(--text-on-dark);
+    max-width: 18ch;
+  }
+  .plan__body {
+    max-width: 55ch;
+    color: var(--muted-on-dark);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .plan__steps {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+  }
+  .plan__step {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: var(--ink-2);
+    border-radius: 16px;
+    padding: 30px;
+  }
+  .plan__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .plan__text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.2;
+    color: var(--text-on-dark);
+  }
+  .plan__cta {
+    align-self: flex-start;
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  @media (min-width: 760px) {
+    .plan__steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
