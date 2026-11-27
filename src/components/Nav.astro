@@ -74,7 +74,7 @@ const isActive = (href: string) =>
   .nav__wordmark {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 16px;
+    font-size: 0.8rem;
     letter-spacing: 0.16px;
     color: var(--text-on-light);
     text-decoration: none;
@@ -91,10 +91,10 @@ const isActive = (href: string) =>
     gap: 6px;
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 15px;
     color: var(--muted-on-light);
     text-decoration: none;
     transition: color 150ms ease;
+    font-size: 0.75rem;
   }
   .nav__link:hover,
   .nav__link[aria-current='page'] {
@@ -106,7 +106,7 @@ const isActive = (href: string) =>
   .nav__cta {
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: 20px;
+    font-size: 1rem;
     color: var(--paper);
     background: var(--accent);
     padding: 13px 22px;
@@ -134,7 +134,7 @@ const isActive = (href: string) =>
     border-radius: 2px;
   }
 
-  @media (max-width: 920px) {
+  @media (max-width: 1023px) {
     .nav__burger {
       display: flex;
     }

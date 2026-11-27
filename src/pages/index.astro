@@ -212,7 +212,7 @@ const profilePage = {
   }
   .hero__proof-label {
     color: var(--body-green);
-    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    font-size: 1rem;
   }
   .hero__logos {
     display: flex;
@@ -222,7 +222,7 @@ const profilePage = {
     margin-top: 18px;
   }
   .hero__logos img {
-    height: 26px;
+    height: 1.3rem;
     width: auto;
     object-fit: contain;
   }
@@ -257,7 +257,7 @@ const profilePage = {
     border-radius: 2px;
     z-index: 1;
   }
-  @media (min-width: 1000px) {
+  @media (min-width: 1024px) {
     .hero__grid {
       grid-template-columns: 1fr minmax(420px, 502px);
       gap: 72px;
@@ -296,18 +296,18 @@ const profilePage = {
     font-weight: 700;
   }
   .stat__num {
-    font-size: clamp(2.5rem, 4.5vw, 3rem);
+    font-size: 2.4rem;
     line-height: 1;
     color: var(--ink);
   }
   .stat__unit {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     color: var(--accent);
   }
   .stat__line {
     margin-top: 12px;
     color: var(--quote-on-light);
-    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    font-size: 1rem;
     line-height: 1.6;
   }
   @media (min-width: 720px) {
@@ -356,7 +356,7 @@ const profilePage = {
     margin-top: 12px;
     color: var(--body-green);
   }
-  @media (min-width: 1000px) {
+  @media (min-width: 1024px) {
     .about__grid {
       grid-template-columns: minmax(420px, 540px) 1fr;
       gap: 80px;
@@ -405,7 +405,7 @@ const profilePage = {
   .tcard__quote {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    font-size: 1rem;
     line-height: 1.6;
   }
   @media (min-width: 760px) {
@@ -470,7 +470,7 @@ const profilePage = {
   .project__name {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-size: 1.8rem;
     line-height: 1.1;
     letter-spacing: -0.01em;
     color: var(--project-title);
@@ -481,11 +481,23 @@ const profilePage = {
     color: var(--ink);
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    font-size: 1rem;
     padding: 14px 24px;
     border-radius: 4px;
   }
   .project:hover .project__view {
     background: var(--accent-soft-hover);
+  }
+
+  @media (max-width: 760px) {
+    .project {
+      aspect-ratio: 4 / 5;
+      min-height: 0;
+    }
+    .project__body {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
   }
 </style>
