@@ -12,14 +12,14 @@ const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '4160f832-1ebc-42d7-bcb4
 const bookingUrl = 'https://problemops.youcanbook.me';
 
 const steps = [
-  'Book a free 30-minute mentorship session',
+  'Book a free 30-minute planning session',
   'Let’s define "Done" for working together',
   'Put the plan into action',
 ];
 
-const title = 'Contact Morgan Denner — Free 30-Minute Mentorship Session';
+const title = 'Contact Morgan Denner — Free 30-Minute Planning Session';
 const description =
-  "Book a free 30-minute mentorship session with Morgan Denner, or send a message. Let's define “Done” and make a plan to move your team forward.";
+  "Book a free 30-minute planning session with Morgan Denner, or send a message. Let's define “Done” and make a plan to move your team forward.";
 ---
 
 <BaseLayout {title} {description} path="/contact">
@@ -30,7 +30,7 @@ const description =
     <section class="mentor">
       <div class="container">
         <div class="mentor__head">
-          <h1 class="t-h1 mentor__title">Free 30-Minute Mentorship Session</h1>
+          <h1 class="t-h1 mentor__title">Free 30-Minute Planning Session</h1>
           <p class="mentor__body">
             Let's take action together. Share your toughest challenges and barriers. Tell me what is
             keeping you from delivering your best work. We can make a plan together and define
@@ -60,7 +60,7 @@ const description =
       <div class="container contact__grid">
         <!-- Form card -->
         <div class="contact__card">
-          <h2 class="contact__card-title">Send a Message</h2>
+          <h2 class="contact__card-title">Or Message Me</h2>
           <form id="contact-form" class="form" novalidate data-web3key={web3key}>
             <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="field">
@@ -82,7 +82,7 @@ const description =
 
         <!-- Ways to connect -->
         <div class="reach">
-          <h2 class="reach__title">Ways to Connect</h2>
+          <h2 class="reach__title">Other Ways To Connect</h2>
 
           <div class="reach__item">
             <span class="reach__chip" aria-hidden="true">
@@ -93,20 +93,6 @@ const description =
             <span class="reach__text">
               <span class="reach__label">LinkedIn</span>
               <a class="reach__value" href="https://linkedin.com/in/morgandenner" target="_blank" rel="noopener">https://linkedin.com/in/morgandenner</a>
-            </span>
-          </div>
-
-          <div class="reach__item">
-            <span class="reach__chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4.5" width="18" height="16" rx="2" />
-                <path d="M3 9h18M8 3v3M16 3v3" />
-                <path d="m9 14.5 2 2 4-4" />
-              </svg>
-            </span>
-            <span class="reach__text">
-              <span class="reach__label">Availability</span>
-              <span class="reach__value">Open to fractional, coaching, full-time, and advisory work</span>
             </span>
           </div>
         </div>
