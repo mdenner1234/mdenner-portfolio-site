@@ -15,6 +15,7 @@ interface Learned {
 interface ResultCard {
   title: string;
   body: string;
+  metrics?: string[];
 }
 interface Secondary {
   label: string;
@@ -247,6 +248,13 @@ const { hero, problem, summary, gallery, outcomes, learned, kpis, kpiBg, strateg
             <li class="result">
               <h3 class="result__title">{c.title}</h3>
               <p class="result__body">{c.body}</p>
+              {c.metrics && c.metrics.length > 0 && (
+                <ul class="result__metrics">
+                  {c.metrics.map((m) => (
+                    <li>{m}</li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))
         }
@@ -631,6 +639,31 @@ const { hero, problem, summary, gallery, outcomes, learned, kpis, kpiBg, strateg
     color: var(--cta-body);
     font-size: 0.95rem;
     line-height: 1.6;
+  }
+  .result__metrics {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .result__metrics li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: var(--text-on-dark);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .result__metrics li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
   }
 
   /* Recommendations */
