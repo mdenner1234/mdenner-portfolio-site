@@ -115,9 +115,32 @@ const description =
   <main id="main">
     <!-- Bio -->
     <section class="bio section">
-      <div class="container">
-        <h1 class="t-h1 bio__title">Hi! I'm Morgan</h1>
-        <a class="btn btn--primary bio__resume" href="/Morgan_Denner_Resume.pdf">Download Resume PDF</a>
+      <div class="container bio__grid">
+        <div class="bio__head">
+          <h1 class="t-h1 bio__title">Hi! I'm Morgan</h1>
+          <a class="btn btn--primary bio__resume" href="/Morgan_Denner_Resume.pdf">Download Resume PDF</a>
+        </div>
+
+        <div class="bio__media">
+          <div class="phone">
+            <span class="phone__panel" aria-hidden="true"></span>
+            <div class="phone__body">
+              <span class="phone__notch" aria-hidden="true"></span>
+              <video
+                class="phone__video"
+                poster="/videos/about-phone-poster.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Morgan Denner with a kitten perched on his shoulder"
+              >
+                <source data-src="/videos/about-phone.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+        </div>
+
         <div class="bio__body">
           {bio.map((p) => <p>{p}</p>)}
         </div>
@@ -198,6 +221,23 @@ const description =
   .bio {
     background: var(--paper);
   }
+  .bio__grid {
+    display: grid;
+    grid-template-areas:
+      'head'
+      'media'
+      'body';
+    gap: 2.25rem 3.5rem;
+  }
+  .bio__head {
+    grid-area: head;
+  }
+  .bio__media {
+    grid-area: media;
+  }
+  .bio__body {
+    grid-area: body;
+  }
   .bio__title {
     color: var(--text-on-light);
     max-width: 22rem;
@@ -209,13 +249,74 @@ const description =
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    margin-top: 2.25rem;
     max-width: 46rem;
   }
   .bio__body p {
     color: var(--body-green);
     font-size: 1rem;
     line-height: 1.65;
+  }
+
+  /* ---------- Phone frame ---------- */
+  .phone {
+    position: relative;
+    width: min(100%, 290px);
+    aspect-ratio: 290 / 600;
+    margin-inline: auto;
+  }
+  .phone__panel {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-soft);
+    border-radius: 42px;
+    z-index: 0;
+  }
+  .phone__body {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #0f1712;
+    border: 2px dashed var(--frame-dash);
+    border-radius: 42px;
+    padding: 10px;
+    box-shadow: 0 18px 40px rgba(14, 36, 26, 0.22);
+  }
+  .phone__notch {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38%;
+    height: 16px;
+    background: #0f1712;
+    border-radius: 999px;
+    z-index: 2;
+  }
+  .phone__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 32px;
+    background: var(--surface);
+  }
+
+  @media (min-width: 820px) {
+    .bio__grid {
+      grid-template-columns: 1fr minmax(0, 300px);
+      grid-template-areas:
+        'head media'
+        'body media';
+      align-items: start;
+    }
+    .phone {
+      position: sticky;
+      top: 112px;
+    }
   }
 
   /* ---------- Testimonials ---------- */
@@ -357,3 +458,36 @@ const description =
     }
   }
 </style>
+
+<script>
+  // Load and play the hero phone video only as it nears the viewport, so its
+  // bytes never slow the initial page load. The poster shows until then.
+  const vid = document.querySelector('.phone__video') as HTMLVideoElement | null;
+  if (vid) {
+    const start = () => {
+      vid.querySelectorAll('source').forEach((s) => {
+        const el = s as HTMLSourceElement;
+        if (el.dataset.src && !el.getAttribute('src')) el.setAttribute('src', el.dataset.src);
+      });
+      vid.load();
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              start();
+              obs.disconnect();
+            }
+          });
+        },
+        { rootMargin: '300px' }
+      );
+      io.observe(vid);
+    } else {
+      start();
+    }
+  }
+</script>
