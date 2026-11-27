@@ -18,7 +18,12 @@ const {
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://morgandenner.com');
-const canonical = new URL(path, site).href;
+// Normalize to a trailing slash so the canonical matches the sitemap and the
+// directory-format build output (e.g. /work-with-me/coaching/). Without this,
+// the canonical said /coaching while the sitemap said /coaching/ — a duplicate
+// slash/no-slash signal to search engines.
+const normalizedPath = path.endsWith('/') ? path : `${path}/`;
+const canonical = new URL(normalizedPath, site).href;
 const ogImage = new URL(image, site).href;
 
 const person = {
