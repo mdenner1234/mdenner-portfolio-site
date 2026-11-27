@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Contact Morgan Denner — Let's Work Together";
+const description =
+  "Get in touch with Morgan Denner about fractional product leadership, team coaching, and advisory work. Drop a line and let's connect.";
+---
+
+<BaseLayout {title} {description} path="/contact">
+  <Nav />
+
+  <main id="main">
+    <section class="contact section">
+      <div class="container">
+        <header class="contact__head">
+          <h1 class="t-h1 contact__title">Let's work together</h1>
+          <p class="contact__lead">
+            If you're interested in working with me in any capacity, drop me a line and we'll
+            connect. I'm happy to discuss any potential work or partnership opportunities.
+          </p>
+        </header>
+
+        <div class="contact__grid">
+          <ul class="contact__info">
+            <li class="info">
+              <span class="info__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </span>
+              <span class="info__text">
+                <span class="info__label">Email</span>
+                <a class="info__value" href="mailto:hello@morgandenner.com">hello@morgandenner.com</a>
+              </span>
+            </li>
+
+            <li class="info">
+              <span class="info__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9.5h4v11H3v-11zm6 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91H9v-11z" />
+                </svg>
+              </span>
+              <span class="info__text">
+                <span class="info__label">LinkedIn</span>
+                <a class="info__value" href="https://www.linkedin.com/in/morgandenner" target="_blank" rel="noopener">linkedin.com/in/morgandenner</a>
+              </span>
+            </li>
+
+            <li class="info">
+              <span class="info__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4.5" width="18" height="16" rx="2" />
+                  <path d="M3 9h18M8 3v3M16 3v3" />
+                  <path d="m9 14.5 2 2 4-4" />
+                </svg>
+              </span>
+              <span class="info__text">
+                <span class="info__label">Availability</span>
+                <span class="info__value info__value--plain">Open to fractional, coaching, and advisory work</span>
+              </span>
+            </li>
+          </ul>
+
+          <div class="contact__card">
+            <h2 class="t-h3 contact__card-title">Send a message</h2>
+            <form id="contact-form" class="form" novalidate>
+              <div class="field">
+                <label for="cf-name">Name</label>
+                <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" rows="4" placeholder="Tell me a little about what you're working on" required></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary form__submit">Send message</button>
+              <p id="cf-status" class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .contact {
+    background: var(--paper);
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+  .contact__title {
+    color: var(--text-on-light);
+  }
+  .contact__lead {
+    margin-top: 1rem;
+    max-width: 52ch;
+    color: var(--muted-on-light);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .contact__grid {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* Info list */
+  .contact__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .info__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .info__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .info__label {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--muted-on-light);
+  }
+  .info__value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: var(--text-on-light);
+    text-decoration: none;
+  }
+  a.info__value:hover {
+    color: var(--accent);
+  }
+  .info__value--plain {
+    font-size: 1.15rem;
+  }
+
+  /* Form card */
+  .contact__card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .contact__card-title {
+    color: var(--text-on-light);
+  }
+  .form {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .field label {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--text-on-light);
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-on-light);
+    background: #fafdf8;
+    border: 1px solid #cfe0cd;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--muted-on-light);
+  }
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(44, 107, 76, 0.18);
+  }
+  .form__submit {
+    align-self: flex-start;
+    cursor: pointer;
+  }
+  .form__status {
+    margin: 0;
+    min-height: 1.2em;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  @media (min-width: 880px) {
+    .contact__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('cf-status');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name || 'someone'}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name}${email ? ` (${email})` : ''}`);
+    if (status) status.textContent = 'Opening your email app…';
+    window.location.href = `mailto:hello@morgandenner.com?subject=${subject}&body=${body}`;
+  });
+</script>
