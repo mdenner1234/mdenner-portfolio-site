@@ -1,0 +1,345 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PlanningCTA from '../../components/PlanningCTA.astro';
+import StatsBand from '../../components/StatsBand.astro';
+
+const whoCards = [
+  { title: 'Communities', body: 'Grassroots communities are the heart of teamwork and collaboration.' },
+  { title: 'Enterprise teams', body: 'Cross-functional groups maturing their agility, ownership, and delivery must stay aligned.' },
+  { title: 'Founders', body: 'People navigating their own business outcomes need guidance.' },
+  { title: 'Startups', body: 'Teams building something from nothing who want to validate their ideas constantly.' },
+];
+
+const deliverables = [
+  { title: 'Theory of Change', body: "A clear map of how your activities lead to the outcomes and impact you're after." },
+  { title: 'Learning Materials', body: 'Learn-by-doing curriculum, templates, and resources teams use to run the program.' },
+  { title: 'Operations Playbook', body: 'How the program runs day to day — roles, workflows, and who owns what.' },
+  { title: 'Program Data Engineering', body: 'The data pipelines and metrics that make program impact measurable and trustworthy.' },
+  { title: 'Strategic Goals', body: 'The outcomes, milestones, and sustainable model that keep the program growing.' },
+];
+
+const title = 'Program Design — Work With Morgan Denner';
+const description =
+  'Designing programs and services that create real experience, impact, and sustainable outcomes. Curriculum, experience, and operations connected to the outcomes that matter.';
+---
+
+<BaseLayout {title} {description} path="/work-with-me/program-design" type="profile">
+  <Nav />
+
+  <main id="main">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="t-h1 hero__title">Program Design</h1>
+          <p class="hero__sub">
+            Designing programs and services that create real experience, impact, and sustainable
+            outcomes.
+          </p>
+          <a class="btn btn--primary" href="/contact">Let's Work Together</a>
+        </div>
+      </div>
+    </header>
+
+    <StatsBand />
+
+    <!-- Who I work with -->
+    <section class="who">
+      <div class="container">
+        <h2 class="t-h2 who__title">Who I work with</h2>
+        <ul class="who__grid">
+          {
+            whoCards.map((c) => (
+              <li class="who__card">
+                <h3 class="who__card-title">{c.title}</h3>
+                <p class="who__card-body">{c.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Perspective -->
+    <section class="persp section">
+      <div class="container persp__grid">
+        <h2 class="t-h2 persp__title">My perspective on problems for teams and program design</h2>
+        <p class="persp__body">
+          Great programs don't happen by accident. Without intentional design, training and services
+          drift — they don't connect to outcomes, and the people they serve don't come back. I design
+          programs and services that work for businesses and the people in them — connecting
+          curriculum, experience, and operations to the outcomes that matter. I've built and scaled
+          programs for thousands of people, measuring what works, iterating early and often, and
+          building sustainable models that last.
+        </p>
+      </div>
+    </section>
+
+    <!-- You should be -->
+    <section class="should section">
+      <div class="container">
+        <h2 class="t-h2 should__title">You should be...</h2>
+        <ul class="should__grid">
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5" /><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M6 8.5v4a3 3 0 0 0 3 3h6.5" /></svg>
+            </span>
+            <h3 class="should__card-title">Connecting activities to outcomes</h3>
+            <p class="should__card-body">Every activity ladders to a real result.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 0 1 13-3l3 3M4 9V4m0 5h5" /><path d="M20 15a8 8 0 0 1-13 3l-3-3M20 15v5m0-5h-5" /></svg>
+            </span>
+            <h3 class="should__card-title">Designing experiences people return to</h3>
+            <p class="should__card-body">Programs people come back to.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z" /><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5Z" /></svg>
+            </span>
+            <h3 class="should__card-title">Building learn-by-doing curriculum</h3>
+            <p class="should__card-body">Teach by doing, not telling.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13a9 9 0 0 0-9 9h18a9 9 0 0 0-9-9Z" /><path d="M12 13 16 8" /></svg>
+            </span>
+            <h3 class="should__card-title">Measuring impact, iterating often</h3>
+            <p class="should__card-body">Prove it, then improve it.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17H4l2.5-4.3M12 5l2.5 4.3M17 17h3l-2.5-4.3" /><path d="m9.5 8.7 2.5-4.3 2.5 4.3M6.5 12.7 4 17h5M17.5 12.7 20 17h-5" /></svg>
+            </span>
+            <h3 class="should__card-title">Making the program sustainable</h3>
+            <p class="should__card-body">Built to last and to fund itself.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Deliverables -->
+    <section class="deliv section">
+      <div class="container">
+        <h2 class="t-h2 deliv__title">Deliverables for Program Design</h2>
+        <ul class="deliv__grid">
+          {
+            deliverables.map((d) => (
+              <li class="deliv__card">
+                <h3 class="deliv__card-title">{d.title}</h3>
+                <p class="deliv__card-body">{d.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <PlanningCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Hero (photo) */
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(360px, 46vw, 500px);
+    background-image:
+      linear-gradient(90deg, rgba(11, 31, 22, 0.86) 0%, rgba(11, 31, 22, 0.5) 42%, rgba(11, 31, 22, 0.1) 72%),
+      linear-gradient(0deg, rgba(11, 31, 22, 0.55) 0%, rgba(11, 31, 22, 0) 45%),
+      url('/images/wwm/program-design/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-color: var(--ink);
+  }
+  .hero__inner {
+    position: relative;
+    width: 100%;
+    padding-block: clamp(2.25rem, 5vw, 3.75rem);
+  }
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 34rem;
+  }
+  .hero__title {
+    color: var(--text-on-dark);
+  }
+  .hero__sub {
+    color: #e6f0e4;
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+    max-width: 30rem;
+  }
+
+  /* Who I work with */
+  .who {
+    background:
+      linear-gradient(180deg, rgba(14, 36, 26, 0.25) 0%, rgba(14, 36, 26, 0.9) 100%),
+      linear-gradient(rgba(15, 42, 30, 0.86), rgba(15, 42, 30, 0.86)),
+      url('/images/wwm/who-texture.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-on-dark);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+  .who__title {
+    color: var(--text-on-dark);
+  }
+  .who__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .who__card {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 30px;
+  }
+  .who__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--ink);
+  }
+  .who__card-body {
+    margin-top: 0.6rem;
+    color: var(--quote-on-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Perspective */
+  .persp {
+    background: var(--paper);
+  }
+  .persp__grid {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  .persp__title {
+    color: var(--text-on-light);
+  }
+  .persp__body {
+    color: var(--muted-on-light);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* You should be */
+  .should {
+    background: var(--ink);
+    color: var(--text-on-dark);
+  }
+  .should__title {
+    color: var(--text-on-dark);
+  }
+  .should__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  .should__card {
+    background: var(--ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .should__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .should__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-on-dark);
+  }
+  .should__card-body {
+    color: var(--cta-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Deliverables */
+  .deliv {
+    background: var(--paper);
+  }
+  .deliv__title {
+    color: var(--text-on-light);
+  }
+  .deliv__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  .deliv__card {
+    background: #fafdf8;
+    border: 1px solid var(--line-light);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .deliv__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-on-light);
+  }
+  .deliv__card-body {
+    margin-top: 0.6rem;
+    color: var(--muted-on-light);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 760px) {
+    .should__grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .should__card:nth-child(1),
+    .should__card:nth-child(2) {
+      grid-column: span 3;
+    }
+    .should__card:nth-child(3),
+    .should__card:nth-child(4),
+    .should__card:nth-child(5) {
+      grid-column: span 2;
+    }
+    .deliv__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 900px) {
+    .persp__grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: start;
+    }
+  }
+</style>

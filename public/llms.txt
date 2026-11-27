@@ -26,11 +26,18 @@ teams.
 - Work with me: https://morgandenner.com/work-with-me
 - Contact: https://morgandenner.com/contact
 
+## Ways to work with Morgan
+
+- Coaching: https://morgandenner.com/work-with-me/coaching
+- Program Design: https://morgandenner.com/work-with-me/program-design
+- Product Engineering: https://morgandenner.com/work-with-me/product-engineering
+- Systems Design: https://morgandenner.com/work-with-me/systems-design
+
 ## Case studies
 
-- Developing a Common Language of Teamwork: https://morgandenner.com/a-language-of-teamwork
-- Building Empowered Team Culture: https://morgandenner.com/empowered-team-culture
-- Creating Effective Healthcare Billing Experiences: https://morgandenner.com/medical-billing-flows
+- Developing a Common Language of Teamwork: https://morgandenner.com/work/common-language-of-teamwork
+- Building Empowered Team Culture: https://morgandenner.com/work/empowered-team-culture
+- Creating Effective Healthcare Billing Experiences: https://morgandenner.com/work/healthcare-billing
 
 ## Contact
 

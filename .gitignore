@@ -27,3 +27,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Local design scratch (screenshots, pen.dev exports) — not part of the site
+_handoff/

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import PlanningCTA from '../../components/PlanningCTA.astro';
+import StatsBand from '../../components/StatsBand.astro';
 
 const whoCards = [
   { title: 'Communities', body: 'Grassroots communities are the heart of teamwork and collaboration.' },
@@ -58,15 +59,7 @@ const description =
       </div>
     </header>
 
-    <!-- Stats -->
-    <section class="stats">
-      <div class="container stats__row">
-        <div class="stat"><span class="stat__num">2,000+</span><span class="stat__lbl">leaders empowered</span></div>
-        <div class="stat"><span class="stat__num">160+</span><span class="stat__lbl">projects delivered</span></div>
-        <div class="stat"><span class="stat__num">13 yrs</span><span class="stat__lbl">building teams</span></div>
-        <div class="stat"><span class="stat__num">40+</span><span class="stat__lbl">teams matured</span></div>
-      </div>
-    </section>
+    <StatsBand />
 
     <!-- Who I work with -->
     <section class="who">
@@ -259,34 +252,6 @@ const description =
     margin-bottom: 0.5rem;
   }
 
-  /* Stats */
-  .stats {
-    background: var(--surface);
-  }
-  .stats__row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem 1rem;
-    padding-block: clamp(2.5rem, 5vw, 3.5rem);
-  }
-  .stat {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-  .stat__num {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 2.6rem;
-    line-height: 1;
-    color: var(--accent);
-  }
-  .stat__lbl {
-    color: var(--muted-on-light);
-    font-size: 0.9rem;
-    line-height: 1.3;
-  }
-
   /* Who I work with */
   .who {
     background:
@@ -459,15 +424,6 @@ const description =
     line-height: 1.55;
   }
 
-  @media (min-width: 680px) {
-    .stats__row {
-      grid-template-columns: repeat(4, 1fr);
-    }
-    .stat + .stat {
-      padding-left: 2rem;
-      border-left: 1px solid var(--line-light);
-    }
-  }
   @media (min-width: 900px) {
     .persp__grid {
       grid-template-columns: 0.85fr 1.15fr;

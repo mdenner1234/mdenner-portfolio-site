@@ -1,0 +1,61 @@
+---
+// The single source of truth for the Work With Me credibility stats.
+// Change a number here and every WWM page updates. Owned here, not per page.
+const stats = [
+  { num: '2,000+', label: 'leaders empowered' },
+  { num: '160+', label: 'projects delivered' },
+  { num: '13 yrs', label: 'building teams' },
+  { num: '40+', label: 'teams matured' },
+];
+---
+
+<section class="stats">
+  <div class="container stats__row">
+    {
+      stats.map((s) => (
+        <div class="stat">
+          <span class="stat__num">{s.num}</span>
+          <span class="stat__lbl">{s.label}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .stats {
+    background: var(--surface);
+  }
+  .stats__row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1rem;
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .stat__num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat__lbl {
+    color: var(--muted-on-light);
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+  @media (min-width: 680px) {
+    .stats__row {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat + .stat {
+      padding-left: 2rem;
+      border-left: 1px solid var(--line-light);
+    }
+  }
+</style>

@@ -1,0 +1,347 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PlanningCTA from '../../components/PlanningCTA.astro';
+import StatsBand from '../../components/StatsBand.astro';
+
+const whoCards = [
+  { title: 'Career Changers', body: 'People trying to make it into the fields of Product and UX have more skills than they might think.' },
+  { title: 'Enterprise teams', body: 'Cross-functional groups maturing their agility, ownership, and delivery must stay aligned.' },
+  { title: 'Founders', body: 'People navigating their own business outcomes who need guidance on go-to-market.' },
+  { title: 'Startups', body: 'Teams building something from nothing who want to validate their ideas and scale.' },
+];
+
+const deliverables = [
+  { title: 'Personal Growth Roadmap', body: 'A tailored plan for how each person grows — the skills, mindsets, and milestones along the way.' },
+  { title: 'Practices Measurements', body: 'A shared language and simple measures for the practices worth growing.' },
+  { title: 'Experiential Learning', body: "Learning tied to the real work, in the moment it's needed, so it actually sticks." },
+  { title: 'Work Plans', body: 'Clear, runnable plans and templates that model the behavior for teams to do the work.' },
+  { title: 'Custom Plan', body: "A coaching plan shaped to your team's goals, context, and the way you want to grow." },
+];
+
+const title = 'Coaching — Work With Morgan Denner';
+const description =
+  'Coaching teams and individuals to grow in agile ways of working, leadership, and craft. Service leadership that helps people find meaning and decide for themselves.';
+---
+
+<BaseLayout {title} {description} path="/work-with-me/coaching" type="profile">
+  <Nav />
+
+  <main id="main">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="t-h1 hero__title">Coaching</h1>
+          <p class="hero__sub">
+            Coaching teams and individuals to grow — in agile ways of working, leadership, and craft.
+          </p>
+          <a class="btn btn--primary" href="/contact">Start a conversation</a>
+        </div>
+      </div>
+    </header>
+
+    <StatsBand />
+
+    <!-- Who I work with -->
+    <section class="who">
+      <div class="container">
+        <h2 class="t-h2 who__title">Who I work with</h2>
+        <ul class="who__grid">
+          {
+            whoCards.map((c) => (
+              <li class="who__card">
+                <h3 class="who__card-title">{c.title}</h3>
+                <p class="who__card-body">{c.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Perspective -->
+    <section class="persp section">
+      <div class="container persp__grid">
+        <h2 class="t-h2 persp__title">My perspective on problems for teams and coaching</h2>
+        <p class="persp__body">
+          Teams are often told what to do and left to figure out how. Without coaching, people repeat
+          the same patterns, wait for answers, and never build the confidence to decide for
+          themselves. Coaching isn't about giving answers — it's about helping people find more
+          meaning in their work and the ability to solve problems with their own energy, no matter
+          their experience level. I practice service leadership: I prioritize the growth of others
+          while working on my own, modeling the behavior and then stepping back so teams can
+          self-organize.
+        </p>
+      </div>
+    </section>
+
+    <!-- You should be -->
+    <section class="should section">
+      <div class="container">
+        <h2 class="t-h2 should__title">You should be...</h2>
+        <ul class="should__grid">
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10M12 20v-9" /><path d="M12 11C12 7 9 4 4 4c0 5 3 8 8 7Z" /><path d="M12 11c0-3 2-5 6-5 0 4-2 6-6 5Z" /></svg>
+            </span>
+            <h3 class="should__card-title">Helping people find meaning</h3>
+            <p class="should__card-body">Work that matters to them.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.5 12 2.5 2.5 4.5-5" /></svg>
+            </span>
+            <h3 class="should__card-title">Building confidence to decide</h3>
+            <p class="should__card-body">Decide without waiting for permission.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.5" /><path d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg>
+            </span>
+            <h3 class="should__card-title">Modeling empowered behavior</h3>
+            <p class="should__card-body">Lead by example, then step back.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 5-5 3 3 7-7" /><path d="M16 8h5v5" /></svg>
+            </span>
+            <h3 class="should__card-title">Growing skills in the moment</h3>
+            <p class="should__card-body">Learn by doing, when it counts.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><path d="M16 6.2a3 3 0 0 1 0 5.6M18.5 19a5.5 5.5 0 0 0-4-5.3" /></svg>
+            </span>
+            <h3 class="should__card-title">Turning trainees into coaches</h3>
+            <p class="should__card-body">Multiply your impact through others.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Deliverables -->
+    <section class="deliv section">
+      <div class="container">
+        <h2 class="t-h2 deliv__title">Deliverables for Coaching</h2>
+        <ul class="deliv__grid">
+          {
+            deliverables.map((d) => (
+              <li class="deliv__card">
+                <h3 class="deliv__card-title">{d.title}</h3>
+                <p class="deliv__card-body">{d.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <PlanningCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Hero (photo) */
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(360px, 46vw, 500px);
+    background-image:
+      linear-gradient(90deg, rgba(11, 31, 22, 0.86) 0%, rgba(11, 31, 22, 0.5) 42%, rgba(11, 31, 22, 0.1) 72%),
+      linear-gradient(0deg, rgba(11, 31, 22, 0.55) 0%, rgba(11, 31, 22, 0) 45%),
+      url('/images/wwm/coaching/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-color: var(--ink);
+  }
+  .hero__inner {
+    position: relative;
+    width: 100%;
+    padding-block: clamp(2.25rem, 5vw, 3.75rem);
+  }
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 34rem;
+  }
+  .hero__title {
+    color: var(--text-on-dark);
+  }
+  .hero__sub {
+    color: #e6f0e4;
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+    max-width: 30rem;
+  }
+
+  /* Who I work with */
+  .who {
+    background:
+      linear-gradient(180deg, rgba(14, 36, 26, 0.25) 0%, rgba(14, 36, 26, 0.9) 100%),
+      linear-gradient(rgba(15, 42, 30, 0.86), rgba(15, 42, 30, 0.86)),
+      url('/images/wwm/who-texture.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-on-dark);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+  .who__title {
+    color: var(--text-on-dark);
+  }
+  .who__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .who__card {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 30px;
+  }
+  .who__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--ink);
+  }
+  .who__card-body {
+    margin-top: 0.6rem;
+    color: var(--quote-on-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Perspective */
+  .persp {
+    background: var(--paper);
+  }
+  .persp__grid {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  .persp__title {
+    color: var(--text-on-light);
+  }
+  .persp__body {
+    color: var(--muted-on-light);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* You should be */
+  .should {
+    background: var(--ink);
+    color: var(--text-on-dark);
+  }
+  .should__title {
+    color: var(--text-on-dark);
+  }
+  .should__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  .should__card {
+    background: var(--ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .should__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .should__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-on-dark);
+  }
+  .should__card-body {
+    color: var(--cta-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Deliverables */
+  .deliv {
+    background: var(--paper);
+  }
+  .deliv__title {
+    color: var(--text-on-light);
+  }
+  .deliv__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  .deliv__card {
+    background: #fafdf8;
+    border: 1px solid var(--line-light);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .deliv__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-on-light);
+  }
+  .deliv__card-body {
+    margin-top: 0.6rem;
+    color: var(--muted-on-light);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 760px) {
+    /* 2 cards on top, 3 below */
+    .should__grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .should__card:nth-child(1),
+    .should__card:nth-child(2) {
+      grid-column: span 3;
+    }
+    .should__card:nth-child(3),
+    .should__card:nth-child(4),
+    .should__card:nth-child(5) {
+      grid-column: span 2;
+    }
+    /* 3 cards on top, 2 below (left-aligned) */
+    .deliv__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 900px) {
+    .persp__grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: start;
+    }
+  }
+</style>

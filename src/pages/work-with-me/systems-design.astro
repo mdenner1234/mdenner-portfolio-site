@@ -1,0 +1,521 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PlanningCTA from '../../components/PlanningCTA.astro';
+import StatsBand from '../../components/StatsBand.astro';
+
+const whoCards = [
+  { title: 'Communities', body: 'Grassroots communities are the heart of teamwork and collaboration.' },
+  { title: 'Enterprise teams', body: 'Cross-functional groups maturing their agility, ownership, and delivery must stay aligned.' },
+  { title: 'Founders', body: 'People navigating their own business outcomes need guidance.' },
+  { title: 'Startups', body: 'Teams building something from nothing who want to validate their ideas constantly.' },
+];
+
+// Band fills are a bespoke light-to-dark green ramp (a data-viz scale, not
+// brand tokens). Label color flips to light on the darker lower bands.
+const funnel = [
+  { label: 'Awareness', pts: '20,0 300,0 284,36 36,36', fill: '#cfe8d2', dark: true, y: 23 },
+  { label: 'Engagement', pts: '36,36 284,36 268,72 52,72', fill: '#a9d6b0', dark: true, y: 59 },
+  { label: 'Consideration', pts: '52,72 268,72 252,108 68,108', fill: '#83c48d', dark: true, y: 95 },
+  { label: 'Conversion', pts: '68,108 252,108 237,144 83,144', fill: '#5fae73', dark: false, y: 131 },
+  { label: 'Retention', pts: '83,144 237,144 221,180 99,180', fill: '#3f8b58', dark: false, y: 167 },
+  { label: 'Advocacy', pts: '99,180 221,180 205,216 115,216', fill: '#2c6b4c', dark: false, y: 203 },
+];
+
+const deliverables = [
+  { title: 'Customer Experience', body: 'The end-to-end experience a customer has with you, mapped across every touchpoint.' },
+  { title: 'Interaction Points', body: 'Every place a customer meets your product, people, and systems — designed to work together.' },
+  { title: 'Behavior Change', body: 'How the system nudges customers and teams toward the behaviors that drive outcomes.' },
+  { title: 'Conversion Paths', body: 'The clear routes that move people from first interest to action, step by step.' },
+  { title: 'Service Blueprints', body: 'The behind-the-scenes map of frontstage and backstage that makes the experience run.' },
+];
+
+const title = 'Systems Design — Work With Morgan Denner';
+const description =
+  'Designing the architecture, patterns, and systems that let teams build complex experiences at scale. Modular, consistent, and built for future growth.';
+---
+
+<BaseLayout {title} {description} path="/work-with-me/systems-design" type="profile">
+  <Nav />
+
+  <main id="main">
+    <!-- Hero -->
+    <header class="sd-hero">
+      <div class="container sd-hero__grid">
+        <div class="sd-hero__text">
+          <h1 class="t-h1 sd-hero__title">Systems Design</h1>
+          <p class="sd-hero__sub">
+            Designing the architecture, patterns, and systems that let teams build complex
+            experiences at scale.
+          </p>
+          <a class="btn btn--primary" href="/contact">Let's Work Together</a>
+        </div>
+
+        <div class="sd-flow" aria-label="A flowchart: authenticate a request, check authorization, validate input, query the database, with error returns for failures.">
+          <svg viewBox="0 0 460 362" role="img" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10z" class="arw" />
+              </marker>
+            </defs>
+            <g class="edge" stroke-width="1.6" marker-end="url(#arw)" fill="none">
+              <line x1="150" y1="44" x2="150" y2="60" />
+              <line x1="150" y1="90" x2="150" y2="100" />
+              <line x1="150" y1="154" x2="150" y2="174" />
+              <line x1="150" y1="204" x2="150" y2="214" />
+              <line x1="150" y1="268" x2="150" y2="288" />
+              <line x1="150" y1="318" x2="150" y2="328" />
+              <line x1="192" y1="128" x2="298" y2="128" />
+              <line x1="192" y1="242" x2="298" y2="242" />
+            </g>
+            <g font-family="'Hanken Grotesk', system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">
+              <!-- Start -->
+              <rect x="105" y="18" width="90" height="26" rx="13" class="n-fill" />
+              <text x="150" y="35" class="n-light">Start</text>
+              <!-- Authenticate -->
+              <rect x="90" y="62" width="120" height="28" rx="6" class="n-card" />
+              <text x="150" y="80" class="n-ink">Authenticate</text>
+              <!-- Authorized? -->
+              <polygon points="150,102 192,128 150,154 108,128" class="n-dia" />
+              <text x="150" y="131" class="n-ink" font-size="9">Authorized?</text>
+              <!-- Validate Input -->
+              <rect x="90" y="176" width="120" height="28" rx="6" class="n-card" />
+              <text x="150" y="194" class="n-ink">Validate Input</text>
+              <!-- Valid? -->
+              <polygon points="150,216 192,242 150,268 108,242" class="n-dia" />
+              <text x="150" y="245" class="n-ink" font-size="9">Valid?</text>
+              <!-- Query database -->
+              <rect x="90" y="290" width="120" height="28" rx="6" class="n-card" />
+              <text x="150" y="308" class="n-ink">Query database</text>
+              <!-- End -->
+              <rect x="105" y="330" width="90" height="26" rx="13" class="n-fill" />
+              <text x="150" y="347" class="n-light">End</text>
+              <!-- Error returns -->
+              <rect x="300" y="114" width="120" height="28" rx="6" class="n-err" />
+              <text x="360" y="132" class="t-err">Return 401</text>
+              <rect x="300" y="228" width="120" height="28" rx="6" class="n-err" />
+              <text x="360" y="246" class="t-err">Return 400</text>
+              <!-- branch labels -->
+              <g font-size="8" font-weight="600" class="t-branch">
+                <text x="160" y="168">Yes</text>
+                <text x="245" y="122">No</text>
+                <text x="160" y="282">Yes</text>
+                <text x="245" y="236">No</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <StatsBand />
+
+    <!-- Who I work with -->
+    <section class="who">
+      <div class="container">
+        <h2 class="t-h2 who__title">Who I work with</h2>
+        <ul class="who__grid">
+          {
+            whoCards.map((c) => (
+              <li class="who__card">
+                <h3 class="who__card-title">{c.title}</h3>
+                <p class="who__card-body">{c.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Perspective -->
+    <section class="persp section">
+      <div class="container persp__grid">
+        <h2 class="t-h2 persp__title">My perspective on problems for teams and systems design</h2>
+        <p class="persp__body">
+          Users don't experience features — they experience systems. When each screen is designed in
+          isolation, the product fragments and people get lost in the gaps between apps, tabs, and
+          workflows. I design the architecture, patterns, and design systems that let teams build
+          complex experiences consistently and at scale. A good system is modular and flexibly
+          controlled — it scales for future growth, provides universal consistency, and keeps teams
+          moving fast without reinventing the basics.
+        </p>
+      </div>
+    </section>
+
+    <!-- Customer lifecycle funnel -->
+    <section class="funnel">
+      <div class="container funnel__inner">
+        <h2 class="t-h2 funnel__title">The customer lifecycle funnel</h2>
+        <p class="funnel__sub">
+          Good systems design shapes every stage. Systems designers engineer awareness building into
+          lasting advocacy.
+        </p>
+        <div class="funnel__chart">
+          <svg viewBox="0 0 320 216" role="img" aria-label="A funnel from Awareness at the top through Engagement, Consideration, Conversion, Retention, to Advocacy at the bottom." xmlns="http://www.w3.org/2000/svg">
+            <g font-family="'Hanken Grotesk', system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+              {
+                funnel.map((b) => (
+                  <>
+                    <polygon points={b.pts} fill={b.fill} class="seg" />
+                    <text x="160" y={b.y} class={b.dark ? 'lab-dark' : 'lab-light'}>{b.label}</text>
+                  </>
+                ))
+              }
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- You should be -->
+    <section class="should section">
+      <div class="container">
+        <h2 class="t-h2 should__title">You should be...</h2>
+        <ul class="should__grid">
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg>
+            </span>
+            <h3 class="should__card-title">Designing across the system</h3>
+            <p class="should__card-body">Users experience systems, not screens.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></svg>
+            </span>
+            <h3 class="should__card-title">Creating consistency</h3>
+            <p class="should__card-body">One language across every surface.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></svg>
+            </span>
+            <h3 class="should__card-title">Making it modular &amp; scalable</h3>
+            <p class="should__card-body">Compose, don't rebuild.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v4H5M4 9l4-1M15 4v4h4M20 9l-4-1M9 20v-4H5M4 15l4 1M15 20v-4h4M20 15l-4 1" /></svg>
+            </span>
+            <h3 class="should__card-title">Reducing friction in the funnel</h3>
+            <p class="should__card-body">Simple to build on and change.</p>
+          </li>
+          <li class="should__card">
+            <span class="should__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5M4 20l6-6" /></svg>
+            </span>
+            <h3 class="should__card-title">Scaling for future growth</h3>
+            <p class="should__card-body">Grows with the product and the org.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Deliverables -->
+    <section class="deliv section">
+      <div class="container">
+        <h2 class="t-h2 deliv__title">Deliverables for Systems Design</h2>
+        <ul class="deliv__grid">
+          {
+            deliverables.map((d) => (
+              <li class="deliv__card">
+                <h3 class="deliv__card-title">{d.title}</h3>
+                <p class="deliv__card-body">{d.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <PlanningCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Hero (flowchart) */
+  .sd-hero {
+    background: var(--ink);
+    color: var(--text-on-dark);
+  }
+  .sd-hero__grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .sd-hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 30rem;
+  }
+  .sd-hero__title {
+    color: var(--text-on-dark);
+  }
+  .sd-hero__sub {
+    color: #e6f0e4;
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+  }
+  .sd-flow {
+    border: 2px dashed var(--frame-dash);
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 16px;
+    max-width: 360px;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .sd-flow svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Flowchart colors come from the brand tokens so a palette change reaches
+     them. The white card fill and the peach error boxes are intentional. */
+  .sd-flow .edge {
+    stroke: var(--accent);
+  }
+  .sd-flow .arw {
+    fill: var(--accent);
+  }
+  .sd-flow .n-fill {
+    fill: var(--accent);
+  }
+  .sd-flow .n-card {
+    fill: #ffffff;
+    stroke: var(--accent);
+  }
+  .sd-flow .n-dia {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+  }
+  .sd-flow .n-ink {
+    fill: var(--ink);
+  }
+  .sd-flow .n-light {
+    fill: var(--text-on-dark);
+  }
+  .sd-flow .n-err {
+    fill: #f7ddc4;
+    stroke: var(--frame-dash);
+  }
+  .sd-flow .t-err {
+    fill: #8a4b1e;
+  }
+  .sd-flow .t-branch {
+    fill: #6b8a74;
+  }
+
+  /* Who I work with */
+  .who {
+    background:
+      linear-gradient(180deg, rgba(14, 36, 26, 0.25) 0%, rgba(14, 36, 26, 0.9) 100%),
+      linear-gradient(rgba(15, 42, 30, 0.86), rgba(15, 42, 30, 0.86)),
+      url('/images/wwm/who-texture.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-on-dark);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+  .who__title {
+    color: var(--text-on-dark);
+  }
+  .who__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .who__card {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 30px;
+  }
+  .who__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--ink);
+  }
+  .who__card-body {
+    margin-top: 0.6rem;
+    color: var(--quote-on-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Perspective */
+  .persp {
+    background: var(--paper);
+  }
+  .persp__grid {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  .persp__title {
+    color: var(--text-on-light);
+  }
+  .persp__body {
+    color: var(--muted-on-light);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* Customer lifecycle funnel */
+  .funnel {
+    background: var(--paper);
+  }
+  .funnel__inner {
+    text-align: center;
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .funnel__title {
+    color: var(--text-on-light);
+  }
+  .funnel__sub {
+    color: var(--muted-on-light);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 48ch;
+    margin: 0.75rem auto 0;
+  }
+  .funnel__chart {
+    max-width: 440px;
+    margin: 2.25rem auto 0;
+  }
+  .funnel__chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .funnel__chart .seg {
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+  .funnel__chart .lab-dark {
+    fill: var(--ink);
+  }
+  .funnel__chart .lab-light {
+    fill: var(--text-on-dark);
+  }
+
+  /* You should be */
+  .should {
+    background: var(--ink);
+    color: var(--text-on-dark);
+  }
+  .should__title {
+    color: var(--text-on-dark);
+  }
+  .should__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  .should__card {
+    background: var(--ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .should__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .should__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-on-dark);
+  }
+  .should__card-body {
+    color: var(--cta-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Deliverables */
+  .deliv {
+    background: var(--paper);
+  }
+  .deliv__title {
+    color: var(--text-on-light);
+  }
+  .deliv__grid {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  .deliv__card {
+    background: #fafdf8;
+    border: 1px solid var(--line-light);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .deliv__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-on-light);
+  }
+  .deliv__card-body {
+    margin-top: 0.6rem;
+    color: var(--muted-on-light);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 760px) {
+    .should__grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .should__card:nth-child(1),
+    .should__card:nth-child(2) {
+      grid-column: span 3;
+    }
+    .should__card:nth-child(3),
+    .should__card:nth-child(4),
+    .should__card:nth-child(5) {
+      grid-column: span 2;
+    }
+    .deliv__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 900px) {
+    .sd-hero__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem;
+    }
+    .sd-flow {
+      margin-inline: 0 auto;
+    }
+    .persp__grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: start;
+    }
+  }
+</style>
