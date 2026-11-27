@@ -1,5 +1,16 @@
 ---
 import '../styles/global.css';
+// Self-hosted fonts (same-origin, no third-party request chain, no render
+// blocking). The @font-face CSS is inlined; the woff2 files are served from
+// this origin.
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/hanken-grotesk/700.css';
+import '@fontsource/hanken-grotesk/800.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
 
 interface Props {
   title: string;
@@ -91,23 +102,8 @@ const website = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    {/* Load the font CSS without blocking render: it arrives as a non-blocking
-        preload, then flips to a stylesheet on load. With font-display:swap the
-        text paints immediately in a fallback and swaps when the webfont lands. */}
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap"
-      />
-    </noscript>
+    {/* Fonts are self-hosted via @fontsource (imported in the frontmatter), so
+        there is no third-party font request and nothing render-blocking. */}
 
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <script type="application/ld+json" set:html={JSON.stringify(website)} />
