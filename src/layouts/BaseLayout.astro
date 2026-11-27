@@ -7,6 +7,7 @@ interface Props {
   path?: string;
   image?: string;
   type?: 'website' | 'article' | 'profile';
+  preloadImage?: string;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   path = Astro.url.pathname,
   image = '/images/home/hero-illustration.jpg',
   type = 'website',
+  preloadImage,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://morgandenner.com');
@@ -66,6 +68,11 @@ const website = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      /* Preload the LCP hero (a CSS background would otherwise be discovered
+         only after the stylesheet parses, delaying Largest Contentful Paint). */
+    }
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
