@@ -1,12 +1,22 @@
 ---
-const links = [
-  { href: '/', label: 'Home', ext: false },
-  { href: '/about', label: 'About Me', ext: false },
-  { href: '/contact', label: "Let's Work Together", ext: false },
-  { href: '/work', label: 'Work Examples', ext: false },
-  { href: 'https://problemops.com', label: 'ProblemOps', ext: true },
-  { href: 'https://techfleet.org', label: 'Tech Fleet', ext: true },
-  { href: '/contact', label: 'Contact', ext: false },
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+
+const information = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+const workWithMe = [
+  { href: '/work-with-me/coaching', label: 'Coaching' },
+  { href: '/work-with-me/product-engineering', label: 'Product Engineering' },
+  { href: '/work-with-me/program-design', label: 'Program Design' },
+  { href: '/work-with-me/systems-design', label: 'Systems Design' },
+];
+const workExamples = [
+  { href: '/work/empowered-team-culture', label: 'Empowered Team Culture' },
+  { href: '/work/common-language-of-teamwork', label: 'Shared Language of Teamwork' },
+  { href: '/work/healthcare-billing', label: 'Streamlined Medical Billing' },
 ];
 const year = new Date().getFullYear();
 ---
@@ -21,35 +31,88 @@ const year = new Date().getFullYear();
           teams to share the ownership and decide together. Let's work together and build
           team-driven culture.
         </p>
+        <a
+          class="footer__linkedin"
+          href="https://www.linkedin.com/in/morgandenner"
+          aria-label="Morgan Denner on LinkedIn"
+          rel="me noopener"
+          target="_blank"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"
+            ></path>
+          </svg>
+        </a>
       </div>
 
-      <nav class="footer__nav" aria-label="Footer">
-        {
-          links.map((l) =>
-            l.ext ? (
-              <a href={l.href} rel="noopener" target="_blank">
-                {l.label}
-              </a>
-            ) : (
-              <a href={l.href}>{l.label}</a>
-            ),
-          )
-        }
-      </nav>
+      <div class="footer__cols">
+        <nav class="footer__col" aria-label="Information">
+          <h2 class="footer__heading">Information</h2>
+          <ul class="footer__list">
+            {
+              information.map((l) => (
+                <li>
+                  <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
 
-      <a
-        class="footer__linkedin"
-        href="https://www.linkedin.com/in/morgandenner"
-        aria-label="Morgan Denner on LinkedIn"
-        rel="me noopener"
-        target="_blank"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path
-            d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"
-          ></path>
-        </svg>
-      </a>
+        <nav class="footer__col" aria-label="Work With Me">
+          <h2 class="footer__heading">Work With Me</h2>
+          <ul class="footer__list">
+            {
+              workWithMe.map((l) => (
+                <li>
+                  <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="footer__col footer__col--menu">
+          <button
+            type="button"
+            class="footer__heading footer__toggle"
+            aria-expanded="false"
+            aria-controls="footer-work-examples"
+          >
+            Work Examples
+            <svg class="footer__chev" viewBox="0 0 15 15" width="14" height="14" aria-hidden="true">
+              <path
+                d="M3.6 5.3 7.5 9.1l3.9-3.8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </button>
+          <ul id="footer-work-examples" class="footer__submenu" hidden>
+            {
+              workExamples.map((l) => (
+                <li>
+                  <a
+                    class="footer__sublink"
+                    href={l.href}
+                    aria-current={isActive(l.href) ? 'page' : undefined}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
     </div>
 
     <div class="footer__bottom">
@@ -67,10 +130,10 @@ const year = new Date().getFullYear();
   .footer__top {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 44px;
   }
   .footer__brand {
-    max-width: 500px;
+    max-width: 440px;
   }
   .footer__word {
     font-family: var(--font-display);
@@ -84,22 +147,8 @@ const year = new Date().getFullYear();
     font-size: 1rem;
     line-height: 1.6;
   }
-  .footer__nav {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .footer__nav a {
-    font-size: 1rem;
-    color: var(--text-on-dark);
-    text-decoration: none;
-    width: fit-content;
-    transition: color 150ms ease;
-  }
-  .footer__nav a:hover {
-    color: var(--accent-soft);
-  }
   .footer__linkedin {
+    margin-top: 20px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -116,6 +165,89 @@ const year = new Date().getFullYear();
     background: var(--accent-soft);
     color: var(--ink);
   }
+
+  .footer__cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .footer__heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
+    color: var(--text-on-dark);
+    margin-bottom: 16px;
+  }
+  .footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer__list a {
+    color: var(--paper);
+    font-size: 0.95rem;
+    text-decoration: none;
+    width: fit-content;
+    transition: color 150ms ease;
+  }
+  .footer__list a:hover,
+  .footer__list a[aria-current='page'] {
+    color: var(--accent-soft);
+  }
+
+  /* Work Examples dropdown — same toggle/chevron pattern as the nav, themed
+     for the dark footer. */
+  .footer__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .footer__chev {
+    transition: transform 150ms ease;
+  }
+  .footer__toggle[aria-expanded='true'] .footer__chev {
+    transform: rotate(180deg);
+  }
+  .footer__submenu {
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  }
+  .footer__submenu[hidden] {
+    display: none;
+  }
+  .footer__sublink {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--paper);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+  .footer__sublink:hover,
+  .footer__sublink[aria-current='page'] {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
   .footer__bottom {
     margin-top: 48px;
     padding-top: 24px;
@@ -124,15 +256,49 @@ const year = new Date().getFullYear();
     font-size: 0.9rem;
   }
 
+  @media (min-width: 560px) {
+    .footer__cols {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 32px;
+    }
+  }
   @media (min-width: 860px) {
     .footer__top {
       flex-direction: row;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 48px;
+      gap: 64px;
     }
     .footer__brand {
-      flex: 1 1 0;
+      flex: 0 1 380px;
+    }
+    .footer__cols {
+      flex: 1 1 auto;
+      max-width: 640px;
     }
   }
 </style>
+
+<script>
+  // Work Examples disclosure dropdown (same chevron/aria pattern as the nav).
+  const toggle = document.querySelector('.footer__toggle') as HTMLButtonElement | null;
+  const submenu = document.getElementById('footer-work-examples');
+  if (toggle && submenu) {
+    toggle.addEventListener('click', () => {
+      const open = submenu.hasAttribute('hidden');
+      if (open) {
+        submenu.removeAttribute('hidden');
+      } else {
+        submenu.setAttribute('hidden', '');
+      }
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !submenu.hasAttribute('hidden')) {
+        submenu.setAttribute('hidden', '');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
+</script>
