@@ -221,14 +221,23 @@ const profilePage = {
     font-size: 1rem;
   }
   .hero__logos {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
     align-items: center;
-    gap: 16px 40px;
-    margin-top: 18px;
+    justify-items: center;
+    gap: 1.5rem 1.75rem;
+    margin-top: 1.5rem;
+  }
+  .hero__logos li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 1.7rem;
   }
   .hero__logos img {
-    height: 1.3rem;
+    max-height: 100%;
+    max-width: 100%;
     width: auto;
     object-fit: contain;
   }
