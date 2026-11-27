@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ClosingCTA from '../../components/ClosingCTA.astro';
+import CaseStudy from '../../components/CaseStudy.astro';
+
+const base = '/images/work/empowered-team-culture';
+
+const hero = {
+  title: 'Building Empowered Team Culture in a Community Ecosystem',
+  sub: 'Building psychological safety, trust, and shared leadership into a community training ecosystem where teams learn by doing.',
+  slidesHref: '#',
+  secondary: { label: 'Visit Tech Fleet', href: '#', icon: 'external' as const },
+  image: `${base}/hero.png`,
+  imageAlt: 'A diagram of empowered teamwork — shared values, shared beliefs, and shared behaviors — surrounding a team.',
+};
+
+const problem = {
+  heading: 'No one can ever truly prepare for teamwork',
+  paras: [
+    "You have to jump in. It's not enough to learn about empowered teamwork in a classroom. People have to train in different ways than they were taught in school.",
+    'Empowered teams practice removing fear and perfection. It requires collective decision making and practice.',
+    "One person can't do it alone. Everyone needs to share the same mindset and behaviors.",
+    'People bring preconceptions about what it means. They may be resistant to change the ways they think and work.',
+  ],
+};
+
+const summary = {
+  timeline: '9 months',
+  responsibilities: ['Coaching', 'Facilitation', 'Research', 'Building training materials'],
+  business:
+    'Tech Fleet is on a mission to be the change that tech needs for the future. The organization offers community-driven training for people to build real team experience.',
+  team: 'Multiple cross-functional teams of 3 to 5 people ran the Kanban method.',
+};
+
+const gallery = [`${base}/g1.jpg`, `${base}/g2.png`, `${base}/g3.jpg`, `${base}/g4.jpg`, `${base}/g5.jpg`];
+
+const outcomes = [
+  'Build a shared language of agility',
+  'Model behavior of agile',
+  "Foster leaders who serve others' growth",
+  'Encourage continuous improvement',
+  'Help teams self-organize',
+];
+
+const learned = [
+  { word: 'School', sub: 'teaches hard skills and waterfall mindsets' },
+  { word: 'Experience', sub: 'is expected before anyone has it' },
+  { word: 'Teamwork', sub: 'demands mindset and behavior change' },
+  { word: 'Expectations', sub: 'differ from company to company' },
+  { word: 'Trainees', sub: 'are left to figure it out alone' },
+];
+
+const kpis = [
+  { title: 'Cross-Functionality', desc: 'Measuring how often departments work together to achieve outcomes.' },
+  { title: 'Deliverables', desc: 'Measuring how often deliverables are completed in project success.' },
+  { title: 'Drop Out Rate', desc: 'Measuring how often people leave project teams.' },
+  { title: 'Ownership', desc: 'Measuring how much people embody a sense of ownership in their work.' },
+  { title: 'Preparation Level', desc: 'Measuring how prepared teammates feel to follow agile philosophies.' },
+  { title: 'Psychological Safety', desc: 'Measuring how often people believe they can fail and challenge without punishment.' },
+  { title: 'Shared Leadership', desc: "Measuring the levels that people support each others' growth." },
+  { title: 'Training Satisfaction', desc: "Measuring how happy people are with the organization's training." },
+];
+
+const strategies = [
+  {
+    img: `${base}/s1.png`,
+    title: 'Build ownership',
+    body: 'Teammates need to feel they have control over their own future. They have to feel that what they do and say matters to the shared outcome.',
+  },
+  {
+    img: `${base}/s2.jpg`,
+    title: 'Chunk the learning',
+    body: 'We built training experiences that rely on progressive disclosure of information. This helps trainees learn a little at a time and start to see connections between concepts.',
+  },
+  {
+    img: `${base}/s3.jpg`,
+    title: 'Discuss resistance to change',
+    body: "Teams must face their own barriers, like doing something completely different from how they've been trained. In moments of stress, teams resort back to what feels comfortable: waterfall models. We openly discuss the shift in mindset as it's being formed.",
+  },
+  {
+    img: `${base}/s4.png`,
+    title: 'Model behavior for teams',
+    body: "People can read, watch, and hear experts and still not be ready to perform cross-functional work. They need to see how it's done, so we built training templates that model the behavior.",
+  },
+  {
+    img: `${base}/s5.jpg`,
+    title: 'Prioritize human connection',
+    body: "Teammates must build trust and see that they are not in competition. We fostered 'human time' where people got together to discuss life, which helped teams open up and see others as peers.",
+  },
+];
+
+const results = {
+  intro:
+    'In just three months of live coaching, training teams have transformed. Teammates work together to produce shared outcomes. Clients, teammates, and coaches are all working in unison across functions, progressively making the connections they need to change their mindset and behavior.',
+  cards: [
+    {
+      title: 'Levels of Agility',
+      body: 'Empowered team maturity increased immensely during and after the projects.',
+    },
+    {
+      title: 'Training Satisfaction',
+      body: 'We received a 75% training satisfaction score, an improvement of over 15%. People mentioned the workshop templates helped them set expectations and do the work well.',
+    },
+    {
+      title: 'Deliverables Completion',
+      body: 'Because of our common language framework for skills, tasks, deliverables, and milestones, we saw more consistent creation of teamwork deliverables and teams self-organized together.',
+    },
+  ],
+};
+
+const recommendations = [
+  'How might we decrease project training abandon rate?',
+  'How might we increase full workshop attendance?',
+  'How might we further reduce the gap between knowledge and readiness?',
+  "How might we generate buy-in for team practices from those who haven't shifted mindsets yet?",
+  'How might we improve teammate ownership on an individual level?',
+  'How might we accurately represent inclusion, learning, contribution, and challenger safety levels?',
+];
+
+const title = 'Building Empowered Team Culture in a Community Ecosystem — Morgan Denner';
+const description =
+  'Building psychological safety, trust, and shared leadership into a community training ecosystem where teams learn by doing. A team-culture case study by Morgan Denner.';
+---
+
+<BaseLayout {title} {description} path="/work/empowered-team-culture" type="article">
+  <Nav />
+  <main id="main">
+    <CaseStudy
+      {hero}
+      {problem}
+      {summary}
+      {gallery}
+      {outcomes}
+      {learned}
+      {kpis}
+      kpiBg={`/images/work/kpi-bg.jpg`}
+      {strategies}
+      {results}
+      {recommendations}
+    />
+    <ClosingCTA />
+  </main>
+  <Footer />
+</BaseLayout>

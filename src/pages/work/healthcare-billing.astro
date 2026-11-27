@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ClosingCTA from '../../components/ClosingCTA.astro';
+import CaseStudy from '../../components/CaseStudy.astro';
+
+const base = '/images/work/healthcare-billing';
+
+const hero = {
+  title: 'Creating Effective Healthcare Billing Experiences',
+  sub: 'Streamlining complex, risky medical billing workflows into clear, guided experiences for the teams who run them.',
+  slidesHref: '#',
+  secondary: { label: 'Visit Quadax', href: '#', icon: 'external' as const },
+  image: `${base}/hero.png`,
+  imageAlt: 'A medical billing case-review screen showing recommended actions, resolutions, and comments.',
+};
+
+const problem = {
+  heading: 'Medical billing can be complex and risky for hospitals',
+  paras: [
+    'Medical billing involves many steps and moving parts. Businesses and hospitals must comply with standard requirements in order to receive payment.',
+    'The teams in charge of different parts of this process carry the weight of the work. They have to move fast and accurately in order to remain in business.',
+    'This makes it an even larger challenge when a lot of the systems and data are spread across many platforms.',
+    'Billing teams face many barriers during the work day, switching between systems and tabs just to finish a single task.',
+  ],
+};
+
+const summary = {
+  timeline: '6 months',
+  responsibilities: ['Research', 'Product design', 'Development-ready specs'],
+  business:
+    'The client operated a Software-as-a-Service platform with many features that manage the entire billing cycle for hospitals. The product we designed replaced existing offerings the client had.',
+  team: 'A cross-functional team of product designers, project managers, product managers, and developers operated with a two-week Sprint cycle using the Scrum method.',
+};
+
+const gallery = [`${base}/g1.jpg`, `${base}/g2.png`, `${base}/g3.png`, `${base}/g4.png`, `${base}/g5.jpg`, `${base}/g6.jpg`];
+
+const outcomes = [
+  'Efficiently manage the life cycle',
+  'Unify the experience',
+  'Remove barriers to operations',
+  'Help users manage tasks',
+  'Help users troubleshoot',
+  'Identify business opportunities',
+];
+
+const learned = [
+  { word: 'Features', sub: 'pile up because many kinds of clients use the tool' },
+  { word: 'Learning', sub: 'the system takes months, even years, to fully master' },
+  { word: 'Tabs', sub: 'multiply as users juggle many screens, apps, and windows' },
+  { word: 'Volume', sub: 'is relentless, specialists clear 80+ case records a day' },
+  { word: 'Errors', sub: 'are hard to find as users hunt through claims and cases' },
+];
+
+const kpis = [
+  { title: 'Error Rate', desc: 'Measuring how often people made mistakes in the software.' },
+  { title: 'Insurance Denial', desc: 'Measuring the rate at which insurance companies denied claims.' },
+  { title: 'Time Between Steps', desc: 'Measuring the time it takes to finish each step of the billing lifecycle.' },
+  { title: 'Screen Time', desc: 'Measuring how long end-users take on each key page of the process.' },
+  { title: 'Support Ticket Rate', desc: 'Measuring how many average support tickets came in monthly.' },
+  { title: 'Time to Learn', desc: 'Measuring how long it takes to learn the new system on average.' },
+  { title: 'Completion Time', desc: 'Measuring how long the entire billing lifecycle takes for teams.' },
+  { title: 'Training Satisfaction', desc: "Measuring how happy people are with the organization's training." },
+  { title: 'User Satisfaction', desc: 'Measuring how satisfied teams who use the software feel.' },
+];
+
+const strategies = [
+  {
+    img: `${base}/s1.jpg`,
+    title: 'Chunk the process',
+    body: 'Billing teams handle specific parts of the lifecycle and need to focus on specific parts. We designed the experience to focus on chunks of information at a time based on the workflows we learned, so people can quickly complete the step they own.',
+  },
+  {
+    img: `${base}/s2.jpg`,
+    title: 'Let users control the logic',
+    body: "Many of the client's customers had unique billing operations. The system needed to be modular and flexibly controlled by hospitals with different needs, so we built this architecture from the ground up.",
+  },
+  {
+    img: `${base}/s3.jpg`,
+    title: 'Reduce the learning curve',
+    body: 'It takes months, if not years, to fully learn medical billing systems today. We designed an experience that breaks things down at every step, helping inexperienced and experienced users take less time to learn the system.',
+  },
+  {
+    img: `${base}/s4.jpg`,
+    title: 'Show what the system is doing',
+    body: "The complex systems behind the scenes often do things users don't know about, which caused errors. The experience shows visual feedback about what's going on behind the scenes, so teams decide faster and make fewer errors.",
+  },
+  {
+    img: `${base}/s5.png`,
+    title: 'Keep users on the same page',
+    body: 'The billing systems teams use today are spread across many browser tabs. We designed an experience that keeps users on one page when adding, editing, or removing data, and measured a large decrease in time to task completion.',
+  },
+];
+
+const results = {
+  intro:
+    "The results were mixed. We noticed some resistance to change. Through usability testing and task analysis, we found tasks were sped up, but people reported it differently. Some appreciated the shift in where information was displayed, while others felt the new tools would take more time than they're worth. We proposed more live testing with customers to explore the resistance further.",
+  cards: [
+    {
+      title: 'Error Rate',
+      body: 'We started tracking error rates monthly, broken down by section, so teams can focus on fixing the high-impact parts of the software.',
+    },
+    {
+      title: 'Insurance Denials',
+      body: 'We began tracking denial rates in the database, aiming to reduce denials by 10% per quarter by improving data quality.',
+    },
+    {
+      title: 'Support Tickets',
+      body: 'Over the course of three months, monthly support tickets dropped 14% with the changes we made.',
+    },
+    {
+      title: 'User Satisfaction',
+      body: 'We added Net Promoter Score to the quarterly survey so the team could track likelihood to recommend over time.',
+    },
+  ],
+};
+
+const recommendations = [
+  'How might we overcome resistance to change in the software?',
+  'How might we evaluate specific steps in the medical billing workflow more?',
+  'How might we improve accuracy and readiness of data across teams?',
+  'How might we measure the effectiveness of changes after the product launches at market?',
+  'How might we streamline the user-friendliness of tools within the product?',
+];
+
+const title = 'Creating Effective Healthcare Billing Experiences — Morgan Denner';
+const description =
+  'Streamlining complex, risky medical billing workflows into clear, guided experiences for the teams who run them. A product design case study by Morgan Denner.';
+---
+
+<BaseLayout {title} {description} path="/work/healthcare-billing" type="article">
+  <Nav />
+  <main id="main">
+    <CaseStudy
+      {hero}
+      {problem}
+      {summary}
+      {gallery}
+      {outcomes}
+      {learned}
+      {kpis}
+      kpiBg={`/images/work/kpi-bg.jpg`}
+      {strategies}
+      {results}
+      {recommendations}
+    />
+    <ClosingCTA />
+  </main>
+  <Footer />
+</BaseLayout>

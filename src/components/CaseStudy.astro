@@ -1,0 +1,687 @@
+---
+interface Strategy {
+  img: string;
+  title: string;
+  body: string;
+}
+interface Kpi {
+  title: string;
+  desc: string;
+}
+interface Learned {
+  word: string;
+  sub: string;
+}
+interface ResultCard {
+  title: string;
+  body: string;
+}
+interface Secondary {
+  label: string;
+  href: string;
+  icon?: 'github' | 'external';
+}
+
+interface Props {
+  hero: {
+    title: string;
+    sub: string;
+    slidesHref?: string;
+    secondary?: Secondary;
+    image: string;
+    imageAlt: string;
+  };
+  problem: { heading: string; paras: string[] };
+  summary: { timeline: string; responsibilities: string[]; business: string; team: string };
+  gallery: string[];
+  outcomes: string[];
+  learned: Learned[];
+  kpis: Kpi[];
+  kpiBg: string;
+  strategies: Strategy[];
+  results: { intro: string; cards: ResultCard[] };
+  recommendations: string[];
+}
+
+const { hero, problem, summary, gallery, outcomes, learned, kpis, kpiBg, strategies, results, recommendations } =
+  Astro.props;
+---
+
+<article class="cs">
+  <!-- Hero -->
+  <header class="cs-hero">
+    <div class="container">
+      <h1 class="t-h1 cs-hero__title">{hero.title}</h1>
+      <p class="cs-hero__sub">{hero.sub}</p>
+      <div class="cs-hero__actions">
+        {hero.slidesHref && <a class="btn btn--primary" href={hero.slidesHref}>Download Slides</a>}
+        {
+          hero.secondary && (
+            <a class="btn btn--soft cs-hero__secondary" href={hero.secondary.href}>
+              {hero.secondary.icon === 'github' ? (
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+                  <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              )}
+              {hero.secondary.label}
+            </a>
+          )
+        }
+      </div>
+    </div>
+    <div class="container">
+      <img class="cs-hero__img" src={hero.image} alt={hero.imageAlt} width="1280" height="520" loading="eager" />
+    </div>
+  </header>
+
+  <!-- Problem -->
+  <section class="cs-section cs-problem">
+    <div class="container">
+      <h2 class="t-h2">{problem.heading}</h2>
+      <div class="cs-prose">
+        {problem.paras.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Project summary -->
+  <section class="cs-section cs-summary">
+    <div class="container">
+      <h2 class="t-h2">Project summary</h2>
+      <dl class="facts">
+        <div class="fact">
+          <dt>Timeline</dt>
+          <dd>{summary.timeline}</dd>
+        </div>
+        <div class="fact">
+          <dt>Responsibilities</dt>
+          <dd>
+            <ul class="pills">
+              {summary.responsibilities.map((r) => <li class="pill">{r}</li>)}
+            </ul>
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>Business</dt>
+          <dd>{summary.business}</dd>
+        </div>
+        <div class="fact">
+          <dt>Team process</dt>
+          <dd>{summary.team}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- See it in action -->
+  <section class="cs-section cs-gallery">
+    <div class="container">
+      <h2 class="t-h2">See it in action</h2>
+      <div class="bento">
+        <div class="brow brow--1">
+          <figure class="tile tile--big">
+            <img src={gallery[0]} alt="" loading="lazy" />
+          </figure>
+          {
+            gallery.length > 1 && (
+              <div class="stack">
+                {gallery.slice(1, 3).map((src) => (
+                  <figure class="tile">
+                    <img src={src} alt="" loading="lazy" />
+                  </figure>
+                ))}
+              </div>
+            )
+          }
+        </div>
+        {
+          gallery.length > 3 && (
+            <div class="brow brow--2">
+              {gallery.slice(3).map((src) => (
+                <figure class="tile">
+                  <img src={src} alt="" loading="lazy" />
+                </figure>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Intended business outcomes -->
+  <section class="cs-section cs-outcomes">
+    <div class="container">
+      <h2 class="t-h2">Intended business outcomes</h2>
+      <ul class="outcomes">
+        {
+          outcomes.map((o) => (
+            <li>
+              <span class="outcomes__icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 14 14 6" />
+                  <path d="M7 6h7v7" />
+                </svg>
+              </span>
+              <span>{o}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- What we learned -->
+  <section class="cs-section cs-learned">
+    <div class="container">
+      <h2 class="t-h2">What we learned</h2>
+      <ul class="learned">
+        {
+          learned.map((l) => (
+            <li>
+              <span class="learned__word">{l.word}</span>
+              <span class="learned__sub">{l.sub}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- How we measured success -->
+  <section class="cs-section cs-kpis" style={`--kpi-bg: url('${kpiBg}')`}>
+    <div class="container">
+      <h2 class="t-h2">How we measured success</h2>
+      <ul class="kpis">
+        {
+          kpis.map((k) => (
+            <li class="kpi">
+              <div class="kpi__head">
+                <svg class="kpi__icon" viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 15 9 9l4 4 7-7" />
+                  <path d="M15 6h5v5" />
+                </svg>
+                <h3 class="kpi__title">{k.title}</h3>
+              </div>
+              <p class="kpi__desc">{k.desc}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Key strategies -->
+  <section class="cs-section cs-strategies">
+    <div class="container">
+      <h2 class="t-h2">Key strategies</h2>
+      <ul class="strategies">
+        {
+          strategies.map((s) => (
+            <li class="strategy">
+              <figure class="strategy__media">
+                <img src={s.img} alt="" loading="lazy" />
+              </figure>
+              <h3 class="strategy__title">{s.title}</h3>
+              <p class="strategy__body">{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it's going so far -->
+  <section class="cs-section cs-results">
+    <div class="container">
+      <h2 class="t-h2">How it's going so far</h2>
+      <p class="cs-results__intro">{results.intro}</p>
+      <ul class="results">
+        {
+          results.cards.map((c) => (
+            <li class="result">
+              <h3 class="result__title">{c.title}</h3>
+              <p class="result__body">{c.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Future recommendations -->
+  <section class="cs-section cs-recs">
+    <div class="container">
+      <h2 class="t-h2">Future recommendations</h2>
+      <ul class="recs">
+        {
+          recommendations.map((r) => (
+            <li>
+              <span class="recs__icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10" cy="10" r="7.5" />
+                  <path d="M8 8a2 2 0 1 1 2.7 1.9c-.5.2-.7.5-.7 1v.6" />
+                  <path d="M10 14h.01" />
+                </svg>
+              </span>
+              <span>{r}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</article>
+
+<style>
+  .cs-section {
+    padding-block: clamp(3.25rem, 6.5vw, 5rem);
+  }
+  .cs .t-h2 {
+    color: var(--text-on-light);
+  }
+
+  /* Hero */
+  .cs-hero {
+    background: var(--paper);
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+  .cs-hero__title {
+    color: var(--text-on-light);
+    max-width: 18ch;
+  }
+  .cs-hero__sub {
+    margin-top: 1.25rem;
+    max-width: 48ch;
+    color: var(--muted-on-light);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .cs-hero__actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .cs-hero__secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cs-hero__img {
+    width: 100%;
+    height: clamp(240px, 36vw, 520px);
+    object-fit: cover;
+    border: 2px dashed var(--frame-dash);
+    border-radius: 2px;
+  }
+
+  /* Problem */
+  .cs-problem {
+    background: var(--paper);
+  }
+  .cs-prose {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 62ch;
+  }
+  .cs-prose p {
+    color: var(--text-on-light);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  /* Summary */
+  .cs-summary {
+    background: var(--surface);
+  }
+  .facts {
+    margin: 2.25rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .fact dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.01px;
+    color: var(--text-on-light);
+  }
+  .fact dd {
+    margin: 0;
+    color: var(--body-green);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 62ch;
+  }
+
+  /* Pills */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .pill {
+    background: #fafdf8;
+    border: 1px solid #cfe0cd;
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-on-light);
+  }
+
+  /* Gallery / bento */
+  .cs-gallery {
+    background: var(--paper);
+  }
+  .bento {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .brow {
+    display: flex;
+    gap: 20px;
+  }
+  .brow--1 .tile--big {
+    flex: 1 1 0;
+    height: 420px;
+  }
+  .brow--1 .stack {
+    width: 34%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .brow--1 .stack .tile {
+    flex: 1 1 0;
+  }
+  .brow--2 .tile {
+    flex: 1 1 0;
+    height: 300px;
+  }
+  .tile {
+    margin: 0;
+    background: #fafdf8;
+    border: 2px dashed var(--frame-dash);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+  }
+  .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Outcomes (dark) */
+  .cs-outcomes {
+    background: var(--ink);
+  }
+  .cs-outcomes .t-h2 {
+    color: var(--text-on-dark);
+  }
+  .outcomes {
+    margin: 2.25rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .outcomes li {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-block: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: var(--text-on-dark);
+  }
+  .outcomes__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  /* Learned */
+  .cs-learned {
+    background: var(--surface);
+  }
+  .learned {
+    margin: 2.25rem 0 0;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .learned li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .learned__word {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.7rem;
+    letter-spacing: -0.02px;
+    color: var(--text-on-light);
+  }
+  .learned__sub {
+    color: var(--muted-on-light);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  /* KPIs (textured dark) */
+  .cs-kpis {
+    position: relative;
+    background-image:
+      linear-gradient(-90deg, rgba(12, 32, 23, 0.95) 0%, rgba(12, 32, 23, 0.35) 50%, rgba(12, 32, 23, 0.95) 100%),
+      linear-gradient(rgba(12, 32, 23, 0.65), rgba(12, 32, 23, 0.65)),
+      var(--kpi-bg);
+    background-size: 100% 100%, 100% 100%, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .cs-kpis .t-h2 {
+    color: var(--text-on-dark);
+  }
+  .kpis {
+    margin: 2.25rem 0 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .kpi {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .kpi__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .kpi__icon {
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .kpi__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .kpi__desc {
+    margin: 0;
+    color: var(--quote-on-light);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  /* Strategies */
+  .cs-strategies {
+    background: var(--paper);
+  }
+  .strategies {
+    margin: 2.25rem 0 0;
+    display: grid;
+    gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .strategy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: #fafdf8;
+    border: 1px solid var(--line-light);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .strategy__media {
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .strategy__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .strategy__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--text-on-light);
+  }
+  .strategy__body {
+    margin: 0;
+    color: var(--muted-on-light);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* Results (dark) */
+  .cs-results {
+    background: var(--ink);
+  }
+  .cs-results .t-h2 {
+    color: var(--text-on-dark);
+  }
+  .cs-results__intro {
+    margin: 1.25rem 0 0;
+    max-width: 70ch;
+    color: var(--cta-body);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .results {
+    margin: 2.25rem 0 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .result {
+    background: var(--ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .result__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--text-on-dark);
+  }
+  .result__body {
+    margin: 0.6rem 0 0;
+    color: var(--cta-body);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* Recommendations */
+  .cs-recs {
+    background: var(--paper);
+  }
+  .recs {
+    margin: 2.25rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .recs li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: 0.6rem;
+    color: var(--text-on-light);
+    font-size: 1.05rem;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .recs li:last-child {
+    border-bottom: 0;
+  }
+  .recs__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .brow {
+      flex-direction: column;
+    }
+    .brow--1 .stack {
+      width: 100%;
+    }
+    .brow--1 .tile--big,
+    .brow--2 .tile,
+    .brow--1 .stack .tile {
+      flex: none;
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>
