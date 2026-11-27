@@ -6,6 +6,12 @@ import Footer from '../components/Footer.astro';
 const title = "Contact Morgan Denner — Let's Work Together";
 const description =
   "Get in touch with Morgan Denner about fractional product leadership, team coaching, and advisory work. Drop a line and let's connect.";
+
+// Web3Forms access key. The destination inbox is configured in Web3Forms
+// (tied to this key) and is never written into the site, so the private
+// address stays out of the public page source. Set PUBLIC_WEB3FORMS_KEY
+// in .env locally and in the Vercel project settings.
+const web3key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 ---
 
 <BaseLayout {title} {description} path="/contact">
@@ -66,7 +72,8 @@ const description =
 
           <div class="contact__card">
             <h2 class="t-h3 contact__card-title">Send a message</h2>
-            <form id="contact-form" class="form" novalidate>
+            <form id="contact-form" class="form" novalidate data-web3key={web3key}>
+              <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="field">
                 <label for="cf-name">Name</label>
                 <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
@@ -216,11 +223,25 @@ const description =
     align-self: flex-start;
     cursor: pointer;
   }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
   .form__status {
     margin: 0;
     min-height: 1.2em;
     font-size: 0.9rem;
+    color: var(--muted-on-light);
+  }
+  .form__status[data-kind='ok'] {
     color: var(--accent);
+  }
+  .form__status[data-kind='err'] {
+    color: #b4451f;
   }
 
   @media (min-width: 880px) {
@@ -234,19 +255,67 @@ const description =
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = document.getElementById('cf-status');
-  form?.addEventListener('submit', (e) => {
+  const key = form?.dataset.web3key || '';
+
+  const setStatus = (msg: string, kind: 'ok' | 'err' | 'pending') => {
+    if (!status) return;
+    status.textContent = msg;
+    status.dataset.kind = kind;
+  };
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
+
+    // Honeypot: real people leave this empty; bots fill it.
+    const hp = form.querySelector('input[name="botcheck"]') as HTMLInputElement | null;
+    if (hp && hp.value) {
+      setStatus("Thanks! Your message is on its way.", 'ok');
+      form.reset();
+      return;
+    }
+
+    if (!key) {
+      setStatus("The form isn't connected yet — please email hello@morgandenner.com directly.", 'err');
+      return;
+    }
+
     const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
     const message = String(data.get('message') || '').trim();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name || 'someone'}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name}${email ? ` (${email})` : ''}`);
-    if (status) status.textContent = 'Opening your email app…';
-    window.location.href = `mailto:hello@morgandenner.com?subject=${subject}&body=${body}`;
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+
+    if (btn) btn.disabled = true;
+    setStatus('Sending…', 'pending');
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: key,
+          subject: `New portfolio message from ${name || 'someone'}`,
+          from_name: 'morgandenner.com contact form',
+          name,
+          email,
+          message,
+        }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setStatus("Thanks! Your message is on its way.", 'ok');
+        form.reset();
+      } else {
+        setStatus('Something went wrong. Please email hello@morgandenner.com instead.', 'err');
+      }
+    } catch {
+      setStatus('Something went wrong. Please email hello@morgandenner.com instead.', 'err');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   });
 </script>
