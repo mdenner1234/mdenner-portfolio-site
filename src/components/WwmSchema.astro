@@ -1,0 +1,41 @@
+---
+// BreadcrumbList + Service structured data for a Work With Me service page.
+// Rendered into the document head via slot="head". The service provider is
+// linked by @id to the Person entity declared in BaseLayout, so answer engines
+// read one Morgan Denner that offers these services.
+interface Props {
+  name: string;
+  description: string;
+  path: string;
+  serviceType?: string;
+}
+const { name, description, path, serviceType } = Astro.props;
+
+const site = Astro.site ?? new URL('https://morgandenner.com');
+const url = new URL(path.endsWith('/') ? path : `${path}/`, site).href;
+
+// No /work-with-me landing page exists, so the trail is Home -> this service
+// (never a link to a 404).
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', site).href },
+    { '@type': 'ListItem', position: 2, name, item: url },
+  ],
+};
+
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description,
+  serviceType: serviceType ?? name,
+  url,
+  provider: { '@id': new URL('#person', site).href },
+  areaServed: 'Worldwide',
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+<script type="application/ld+json" set:html={JSON.stringify(service)} />

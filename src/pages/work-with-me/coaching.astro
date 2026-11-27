@@ -4,6 +4,7 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import PlanningCTA from '../../components/PlanningCTA.astro';
 import StatsBand from '../../components/StatsBand.astro';
+import WwmSchema from '../../components/WwmSchema.astro';
 
 const whoCards = [
   { title: 'Career Changers', body: 'People trying to make it into the fields of Product and UX have more skills than they might think.' },
@@ -26,6 +27,7 @@ const description =
 ---
 
 <BaseLayout {title} {description} image="/images/wwm/coaching/og.jpg" path="/work-with-me/coaching" type="profile">
+  <WwmSchema name="Coaching" description={description} path="/work-with-me/coaching" serviceType="Team and individual coaching" slot="head" />
   <Nav />
 
   <main id="main">

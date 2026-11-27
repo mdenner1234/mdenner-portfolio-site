@@ -29,6 +29,7 @@ const ogImage = new URL(image, site).href;
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': new URL('#person', site).href,
   name: 'Morgan Denner',
   url: site.href,
   image: ogImage,

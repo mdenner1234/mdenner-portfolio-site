@@ -23,7 +23,6 @@ teams.
 - Home: https://morgandenner.com/
 - About: https://morgandenner.com/about
 - Work examples: https://morgandenner.com/work
-- Work with me: https://morgandenner.com/work-with-me
 - Contact: https://morgandenner.com/contact
 
 ## Ways to work with Morgan

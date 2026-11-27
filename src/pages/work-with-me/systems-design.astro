@@ -4,6 +4,7 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import PlanningCTA from '../../components/PlanningCTA.astro';
 import StatsBand from '../../components/StatsBand.astro';
+import WwmSchema from '../../components/WwmSchema.astro';
 
 const whoCards = [
   { title: 'Communities', body: 'Grassroots communities are the heart of teamwork and collaboration.' },
@@ -37,6 +38,7 @@ const description =
 ---
 
 <BaseLayout {title} {description} path="/work-with-me/systems-design" type="profile">
+  <WwmSchema name="Systems Design" description={description} path="/work-with-me/systems-design" serviceType="Design systems and architecture" slot="head" />
   <Nav />
 
   <main id="main">
