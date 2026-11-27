@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ClosingCTA from '../../components/ClosingCTA.astro';
+
+const projects = [
+  {
+    title: 'Streamlining the Healthcare Billing',
+    href: '/work/healthcare-billing',
+    img: '/images/work/healthcare-billing.png',
+  },
+  {
+    title: 'Developing a Common Language of Teamwork',
+    href: '/work/common-language-of-teamwork',
+    img: '/images/work/common-language.png',
+  },
+  {
+    title: 'Building Empowered Team Culture',
+    href: '/work/empowered-team-culture',
+    img: '/images/work/empowered-team-culture.jpg',
+  },
+];
+
+const title = 'Work Examples — Morgan Denner | Systems & Team Design Case Studies';
+const description =
+  'Case studies in complex systems and team design: streamlining healthcare billing, building a common language of teamwork, and growing empowered team culture.';
+---
+
+<BaseLayout {title} {description} path="/work">
+  <Nav />
+
+  <main id="main">
+    <section class="work-hero section">
+      <div class="container">
+        <h1 class="t-h1 work-hero__title">Work Examples</h1>
+        <p class="work-hero__lead">
+          The world is built around designing systems. One must understand the system today in order
+          to solve for it tomorrow. See my work examples of complex systems design.
+        </p>
+      </div>
+    </section>
+
+    <section class="work-grid section">
+      <div class="container">
+        <ul class="wcards">
+          {
+            projects.map((p) => (
+              <li>
+                <a class="wcard" href={p.href} style={`--wcard-img: url('${p.img}')`}>
+                  <span class="wcard__title">{p.title}</span>
+                  <span class="wcard__view">View</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <ClosingCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .work-hero {
+    background: var(--paper);
+    padding-block: clamp(3.5rem, 8vw, 7rem) 1.5rem;
+  }
+  .work-hero__title {
+    color: var(--text-on-light);
+  }
+  .work-hero__lead {
+    margin-top: 0.75rem;
+    max-width: 45ch;
+    color: var(--muted-on-light);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .work-grid {
+    background: var(--paper);
+    padding-block: 2rem clamp(4rem, 9vw, 7rem);
+  }
+  .wcards {
+    display: grid;
+    gap: 28px;
+  }
+  .wcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 18px;
+    min-height: 520px;
+    padding: 52px 48px;
+    border: 2px dashed var(--frame-dash);
+    border-radius: 2px;
+    overflow: hidden;
+    text-decoration: none;
+    background-image:
+      linear-gradient(180deg, #0e241a00 0%, #0e241a40 40%, #0e241af2 100%),
+      var(--wcard-img);
+    background-position: center, center;
+    background-repeat: no-repeat, no-repeat;
+    background-size: 100% 100%, cover;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .wcard:hover,
+  .wcard:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(14, 36, 26, 0.28);
+  }
+  .wcard__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    line-height: 1.14;
+    letter-spacing: -0.02px;
+    color: var(--project-title);
+  }
+  .wcard__view {
+    align-self: flex-start;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 14px 24px;
+    border-radius: 4px;
+  }
+  .wcard:hover .wcard__view,
+  .wcard:focus-visible .wcard__view {
+    background: var(--accent-soft-hover);
+  }
+
+  @media (min-width: 900px) {
+    .wcards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .wcard {
+      min-height: 0;
+      aspect-ratio: 4 / 5;
+      padding: 36px 28px;
+    }
+  }
+</style>
