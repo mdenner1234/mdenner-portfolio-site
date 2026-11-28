@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "^(?!(?:/$|/(?:about|contact|work)/?$|/work/(?:empowered-team-culture|common-language-of-teamwork|healthcare-billing)/?$|/work-with-me/(?:coaching|product-engineering|program-design|systems-design)/?$|/(?:images|videos|fonts|\\.well-known)/|/(?:favicon\\.(?:svg|ico)|robots\\.txt|llms\\.txt|sitemap-index\\.xml|sitemap-0\\.xml|Morgan_Denner_Resume\\.pdf)$)).*",
+      "mitigate": { "action": "deny" }
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
