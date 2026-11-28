@@ -12,7 +12,10 @@ const workActive = path.startsWith('/work-with-me');
 
 <header class="nav">
   <div class="container nav__inner">
-    <a href="/" class="nav__wordmark">MORGAN DENNER</a>
+    <a href="/" class="nav__wordmark">
+      <img class="nav__avatar" src="/images/avatar.webp" alt="" width="40" height="40" />
+      <span class="nav__name">Morgan Denner</span>
+    </a>
 
     <button
       class="nav__burger"
@@ -30,6 +33,10 @@ const workActive = path.startsWith('/work-with-me');
         </li>
         <li>
           <a href="/about" class="nav__link" aria-current={isActive('/about') ? 'page' : undefined}>About Me</a>
+        </li>
+
+        <li>
+          <a href="/work" class="nav__link" aria-current={isActive('/work') ? 'page' : undefined}>Work Examples</a>
         </li>
 
         <li class="nav__item nav__item--menu">
@@ -65,9 +72,6 @@ const workActive = path.startsWith('/work-with-me');
           </ul>
         </li>
 
-        <li>
-          <a href="/work" class="nav__link" aria-current={isActive('/work') ? 'page' : undefined}>Work Examples</a>
-        </li>
         <li><a href="/contact" class="nav__cta">Contact</a></li>
       </ul>
     </nav>
@@ -90,13 +94,24 @@ const workActive = path.startsWith('/work-with-me');
     min-height: 88px;
   }
   .nav__wordmark {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.8rem;
-    letter-spacing: 0.16px;
-    color: var(--text-on-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
     white-space: nowrap;
+  }
+  .nav__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .nav__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-on-light);
   }
   .nav__list {
     display: flex;

@@ -21,7 +21,7 @@ const workExamples = [
 const columns = [
   { heading: 'Information', links: information },
   { heading: 'Work With Me', links: workWithMe },
-  { heading: 'Work Examples', links: workExamples },
+  { heading: 'Examples', links: workExamples },
 ];
 const year = new Date().getFullYear();
 ---
@@ -30,7 +30,10 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <p class="footer__word">Morgan Denner</p>
+        <div class="footer__brandhead">
+          <img class="footer__avatar" src="/images/avatar.webp" alt="" width="52" height="52" />
+          <p class="footer__word">Morgan Denner</p>
+        </div>
         <p class="footer__tag">
           I'm a human-centered product design engineer and team builder. I believe in empowering
           teams to share the ownership and decide together. Let's work together and build
@@ -91,11 +94,24 @@ const year = new Date().getFullYear();
   .footer__brand {
     max-width: 440px;
   }
+  .footer__brandhead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .footer__avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
   .footer__word {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1.8rem;
     letter-spacing: 0.24px;
+    margin: 0;
   }
   .footer__tag {
     margin-top: 12px;
@@ -135,6 +151,7 @@ const year = new Date().getFullYear();
     letter-spacing: 0.2px;
     color: var(--text-on-dark);
     margin-bottom: 16px;
+    white-space: nowrap;
   }
   .footer__list {
     list-style: none;
