@@ -235,6 +235,13 @@ ul {
   background: var(--accent-soft-hover);
 }
 
+/* On phones, CTAs span the full width for easier tapping. */
+@media (max-width: 640px) {
+  .btn {
+    width: 100%;
+  }
+}
+
 /* ---- accessibility helpers ---- */
 .skip-link {
   position: absolute;
