@@ -1,16 +1,5 @@
 ---
 import '../styles/global.css';
-// Self-hosted fonts (same-origin, no third-party request chain, no render
-// blocking). The @font-face CSS is inlined; the woff2 files are served from
-// this origin.
-import '@fontsource/hanken-grotesk/400.css';
-import '@fontsource/hanken-grotesk/500.css';
-import '@fontsource/hanken-grotesk/600.css';
-import '@fontsource/hanken-grotesk/700.css';
-import '@fontsource/hanken-grotesk/800.css';
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
-import '@fontsource/poppins/600.css';
 
 interface Props {
   title: string;
@@ -102,8 +91,13 @@ const website = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    {/* Fonts are self-hosted via @fontsource (imported in the frontmatter), so
-        there is no third-party font request and nothing render-blocking. */}
+    {/* Self-hosted fonts with font-display: optional (see global.css) so a font
+        swap can never shift layout. Preload the above-the-fold weights so the
+        webfont is ready before first paint for most visitors. */}
+    <link rel="preload" href="/fonts/hanken-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <script type="application/ld+json" set:html={JSON.stringify(website)} />

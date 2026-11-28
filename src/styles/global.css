@@ -1,3 +1,59 @@
+/* Self-hosted fonts. font-display: optional = the browser applies the webfont
+   only if it is already available at first paint; otherwise it keeps the
+   fallback for the whole page and NEVER swaps it in. That makes a font-driven
+   layout shift impossible by construction (there is no post-paint swap to
+   reflow text). The above-the-fold weights are preloaded in BaseLayout so the
+   webfont wins that race for almost everyone. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("/fonts/hanken-grotesk-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url("/fonts/hanken-grotesk-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url("/fonts/hanken-grotesk-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url("/fonts/hanken-grotesk-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("/fonts/poppins-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url("/fonts/poppins-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url("/fonts/poppins-600.woff2") format("woff2");
+}
+
 :root {
   /* palette — exact tokens from the design */
   --ink: #14362a;
