@@ -126,5 +126,25 @@ const website = {
     >
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+
+    {/* Analytics: on any button/CTA click, push a structured event onto the
+        GTM dataLayer. GTM listens for `button_click` and forwards it to GA4.
+        Opt extra elements in with data-track="a-name"; override the event name
+        with data-track-event="your_custom_name". This is the reusable pattern:
+        dataLayer.push({ event, ...params }) is how the site tells GTM anything. */}
+    <script is:inline>
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-track], a.btn, button.btn, .nav__cta');
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: el.getAttribute('data-track-event') || 'button_click',
+          link_text: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 100),
+          link_url: el.getAttribute('href') || null,
+          link_id: el.id || el.getAttribute('data-track') || null,
+          page_path: window.location.pathname,
+        });
+      });
+    </script>
   </body>
 </html>
