@@ -186,8 +186,8 @@ const year = new Date().getFullYear();
 
   @media (min-width: 560px) {
     .footer__cols {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px 32px;
+      grid-template-columns: repeat(3, max-content);
+      gap: 40px 48px;
     }
   }
   @media (min-width: 860px) {
@@ -201,8 +201,8 @@ const year = new Date().getFullYear();
       flex: 0 1 380px;
     }
     .footer__cols {
-      flex: 1 1 auto;
-      max-width: 640px;
+      flex: 0 1 auto;
+      max-width: none;
     }
   }
 </style>

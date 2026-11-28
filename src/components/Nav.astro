@@ -2,8 +2,8 @@
 const path = Astro.url.pathname;
 const workChildren = [
   { href: '/work-with-me/coaching', label: 'Coaching' },
-  { href: '/work-with-me/program-design', label: 'Program Design' },
   { href: '/work-with-me/product-engineering', label: 'Product Engineering' },
+  { href: '/work-with-me/program-design', label: 'Program Design' },
   { href: '/work-with-me/systems-design', label: 'Systems Design' },
 ];
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));

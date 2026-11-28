@@ -355,15 +355,21 @@ const description =
   @media (min-width: 900px) {
     .mentor__grid {
       grid-template-columns: 1fr minmax(300px, 380px);
+      grid-template-rows: auto auto 1fr;
       grid-template-areas:
         'head steps'
-        'cta steps';
+        'cta steps'
+        '. steps';
       column-gap: clamp(2.5rem, 5vw, 5rem);
       align-items: start;
     }
     .steps {
       margin-top: 0;
       align-self: start;
+    }
+    .mentor__cta {
+      justify-self: start;
+      margin-top: 36px;
     }
   }
   @media (min-width: 880px) {
