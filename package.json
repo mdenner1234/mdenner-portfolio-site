@@ -12,5 +12,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.2.0",
     "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "fontaine": "^1.1.0"
   }
 }

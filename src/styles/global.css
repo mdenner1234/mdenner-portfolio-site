@@ -1,56 +1,56 @@
-/* Self-hosted fonts. font-display: optional = the browser applies the webfont
-   only if it is already available at first paint; otherwise it keeps the
-   fallback for the whole page and NEVER swaps it in. That makes a font-driven
-   layout shift impossible by construction (there is no post-paint swap to
-   reflow text). The above-the-fold weights are preloaded in BaseLayout so the
-   webfont wins that race for almost everyone. */
+/* Self-hosted fonts with font-display: swap. A metric-matched fallback (one per
+   family, generated at build time by fontaine in astro.config) is inserted into
+   the font stack so the fallback occupies the EXACT same space as the webfont.
+   When the webfont loads and swaps in, nothing re-sizes, so there is no reflow
+   and no font-driven layout shift. Critical weights are preloaded in BaseLayout
+   so the real font arrives fast. */
 @font-face {
   font-family: "Hanken Grotesk";
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url("/fonts/hanken-grotesk-400.woff2") format("woff2");
 }
 @font-face {
   font-family: "Hanken Grotesk";
   font-style: normal;
   font-weight: 500;
-  font-display: optional;
+  font-display: swap;
   src: url("/fonts/hanken-grotesk-500.woff2") format("woff2");
 }
 @font-face {
   font-family: "Hanken Grotesk";
   font-style: normal;
   font-weight: 600;
-  font-display: optional;
+  font-display: swap;
   src: url("/fonts/hanken-grotesk-600.woff2") format("woff2");
 }
 @font-face {
   font-family: "Hanken Grotesk";
   font-style: normal;
   font-weight: 700;
-  font-display: optional;
+  font-display: swap;
   src: url("/fonts/hanken-grotesk-700.woff2") format("woff2");
 }
 @font-face {
   font-family: "Poppins";
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url("/fonts/poppins-400.woff2") format("woff2");
 }
 @font-face {
   font-family: "Poppins";
   font-style: normal;
   font-weight: 500;
-  font-display: optional;
+  font-display: swap;
   src: url("/fonts/poppins-500.woff2") format("woff2");
 }
 @font-face {
   font-family: "Poppins";
   font-style: normal;
   font-weight: 600;
-  font-display: optional;
+  font-display: swap;
   src: url("/fonts/poppins-600.woff2") format("woff2");
 }
 
@@ -77,8 +77,12 @@
   --cta-body: #c9dac8;
   --frame-dash: #e08a3c;
 
-  --font-display: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
-  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+  /* The "… fallback" families are the metric-matched fallbacks fontaine
+     generates (see astro.config). They sit between the webfont and the system
+     fonts so the reserved space matches the webfont and swapping it in causes
+     no layout shift. */
+  --font-display: "Hanken Grotesk", "Hanken Grotesk fallback", system-ui, -apple-system, sans-serif;
+  --font-body: "Poppins", "Poppins fallback", system-ui, -apple-system, sans-serif;
 
   --maxw: 1440px;
   --gutter: clamp(20px, 5.56vw, 80px);
