@@ -20,25 +20,25 @@ teams.
 
 ## Key pages
 
-- [Home](https://morgandenner.com/): overview of Morgan's work, impact, and ways to engage.
-- [About](https://morgandenner.com/about): background, approach, and experience.
-- [Work examples](https://morgandenner.com/work): case studies of past projects.
-- [Contact](https://morgandenner.com/contact): book a free 30-minute planning session or send a message.
+- [Home](https://www.morgandenner.com/): overview of Morgan's work, impact, and ways to engage.
+- [About](https://www.morgandenner.com/about): background, approach, and experience.
+- [Work examples](https://www.morgandenner.com/work): case studies of past projects.
+- [Contact](https://www.morgandenner.com/contact): book a free 30-minute planning session or send a message.
 
 ## Ways to work with Morgan
 
-- [Coaching](https://morgandenner.com/work-with-me/coaching): coaching teams and individuals in agile ways of working, leadership, and craft.
-- [Program Design](https://morgandenner.com/work-with-me/program-design): designing programs and services with real experience, impact, and sustainable outcomes.
-- [Product Engineering](https://morgandenner.com/work-with-me/product-engineering): product design engineering at scale, architected rather than vibe-coded.
-- [Systems Design](https://morgandenner.com/work-with-me/systems-design): architecture, patterns, and design systems for complex experiences at scale.
+- [Coaching](https://www.morgandenner.com/work-with-me/coaching): coaching teams and individuals in agile ways of working, leadership, and craft.
+- [Program Design](https://www.morgandenner.com/work-with-me/program-design): designing programs and services with real experience, impact, and sustainable outcomes.
+- [Product Engineering](https://www.morgandenner.com/work-with-me/product-engineering): product design engineering at scale, architected rather than vibe-coded.
+- [Systems Design](https://www.morgandenner.com/work-with-me/systems-design): architecture, patterns, and design systems for complex experiences at scale.
 
 ## Case studies
 
-- [Developing a Common Language of Teamwork](https://morgandenner.com/work/common-language-of-teamwork)
-- [Building Empowered Team Culture](https://morgandenner.com/work/empowered-team-culture)
-- [Creating Effective Healthcare Billing Experiences](https://morgandenner.com/work/healthcare-billing)
+- [Developing a Common Language of Teamwork](https://www.morgandenner.com/work/common-language-of-teamwork)
+- [Building Empowered Team Culture](https://www.morgandenner.com/work/empowered-team-culture)
+- [Creating Effective Healthcare Billing Experiences](https://www.morgandenner.com/work/healthcare-billing)
 
 ## Contact
 
-- [Contact page](https://morgandenner.com/contact)
+- [Contact page](https://www.morgandenner.com/contact)
 - [LinkedIn](https://www.linkedin.com/in/morgandenner)

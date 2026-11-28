@@ -11,7 +11,7 @@ interface Props {
 }
 const { name, description, path, serviceType } = Astro.props;
 
-const site = Astro.site ?? new URL('https://morgandenner.com');
+const site = Astro.site ?? new URL('https://www.morgandenner.com');
 const url = new URL(path.endsWith('/') ? path : `${path}/`, site).href;
 
 // No /work-with-me landing page exists, so the trail is Home -> this service
