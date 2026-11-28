@@ -231,6 +231,8 @@ const workActive = path.startsWith('/work-with-me');
       top: 100%;
       background: var(--paper);
       border-bottom: 1px solid var(--line-light);
+      height: calc(100dvh - 88px);
+      overflow-y: auto;
       display: none;
     }
     .nav__menu.is-open {
@@ -271,7 +273,15 @@ const workActive = path.startsWith('/work-with-me');
       color: var(--accent);
     }
     .nav__cta {
-      margin-top: 10px;
+      margin-top: 2rem;
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+    /* On mobile the Work With Me items are always visible (it is a persistent
+       menu, not a dropdown here), so hide the caret. */
+    .nav__chev {
+      display: none;
     }
   }
 </style>
